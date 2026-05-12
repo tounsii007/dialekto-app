@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Heart, Volume2, Sparkles } from 'lucide-react';
 import { ALLE_AUSDRUECKE, DIALEKTE, getDialekt } from '../data/dialekte';

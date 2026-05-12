@@ -8,7 +8,6 @@ import { useStore, useQuizGenauigkeit } from '../store/useStore';
 import { cn } from '../lib/utils';
 import { celebrate, sideCannons } from '../lib/confetti';
 import { AnimatedCounter } from '../components/ui/AnimatedCounter';
-import { SpotlightCard } from '../components/ui/SpotlightCard';
 
 type Direction = 'dial->hd' | 'hd->dial' | 'guess-region';
 const QUIZ_LENGTH = 10;

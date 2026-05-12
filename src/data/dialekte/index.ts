@@ -47,9 +47,3 @@ export function getDialekt(id?: string) {
   if (!id) return null;
   return DIALEKT_INDEX[id] ?? null;
 }
-
-export function getAusdruck(dialektId: string, ausdruckId: string) {
-  const d = getDialekt(dialektId);
-  if (!d) return null;
-  return d.ausdruecke.find((a) => a.id === ausdruckId) ?? null;
-}

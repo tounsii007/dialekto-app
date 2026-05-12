@@ -17,7 +17,7 @@ export function shuffle<T>(arr: T[], rng: () => number = Math.random): T[] {
   return out;
 }
 
-export function seededRandom(seed: number) {
+function seededRandom(seed: number) {
   let s = seed >>> 0;
   return function () {
     s = (s * 1664525 + 1013904223) >>> 0;
@@ -49,12 +49,4 @@ export function speak(text: string, lang = 'de-DE'): boolean {
   } catch {
     return false;
   }
-}
-
-export function debounce<T extends (...args: any[]) => any>(fn: T, wait = 250): (...args: Parameters<T>) => void {
-  let t: ReturnType<typeof setTimeout>;
-  return (...args: Parameters<T>) => {
-    clearTimeout(t);
-    t = setTimeout(() => fn(...args), wait);
-  };
 }

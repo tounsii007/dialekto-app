@@ -20,5 +20,3 @@ export const KATEGORIEN: Record<KategorieId, Kategorie> = {
   arbeit:      { id: 'arbeit',      label: 'Arbeit & Beruf',  icon: '💼' },
   feiern:      { id: 'feiern',      label: 'Feiern & Brauch', icon: '🎉' }
 };
-
-export const KATEGORIE_LIST = Object.values(KATEGORIEN);

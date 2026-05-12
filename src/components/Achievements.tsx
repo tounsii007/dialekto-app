@@ -3,13 +3,13 @@ import { Lock } from 'lucide-react';
 import { getAchievementState, type AchievementInput } from '../lib/achievements';
 import { cn } from '../lib/utils';
 
-interface Props { input: AchievementInput; compact?: boolean }
+interface Props { input: AchievementInput }
 
-export function AchievementsGrid({ input, compact }: Props) {
+export function AchievementsGrid({ input }: Props) {
   const list = getAchievementState(input);
 
   return (
-    <div className={cn('grid gap-3', compact ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3')}>
+    <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
       {list.map((a, i) => {
         const Icon = a.icon;
         const progress = Math.round(a.progress * 100);

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Command } from 'cmdk';
 import { useNavigate } from 'react-router-dom';
 import {
-  Search, Sparkles, BookOpen, Target, Heart, Home, Sun, Moon, ArrowRight,
+  Search, Sparkles, BookOpen, Target, Heart, Home, Sun, ArrowRight,
   Compass, BarChart3
 } from 'lucide-react';
 import { DIALEKTE, ALLE_AUSDRUECKE } from '../data/dialekte';
