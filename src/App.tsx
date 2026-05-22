@@ -12,7 +12,7 @@ import { useStore } from './store/useStore';
 import { Home } from './pages/home';
 import { Discover } from './pages/Discover';
 import { DialektDetail } from './pages/DialektDetail';
-import { Learn } from './pages/Learn';
+import { Learn } from './pages/learn';
 import { Quiz } from './pages/quiz';
 import { Favorites } from './pages/Favorites';
 
