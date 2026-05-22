@@ -9,7 +9,7 @@ import { Toaster } from './components/ui/Toaster';
 import { useTheme } from './hooks/useTheme';
 import { useStore } from './store/useStore';
 
-import { Home } from './pages/Home';
+import { Home } from './pages/home';
 import { Discover } from './pages/Discover';
 import { DialektDetail } from './pages/DialektDetail';
 import { Learn } from './pages/Learn';
