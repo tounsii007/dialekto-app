@@ -13,7 +13,7 @@ import { Home } from './pages/Home';
 import { Discover } from './pages/Discover';
 import { DialektDetail } from './pages/DialektDetail';
 import { Learn } from './pages/Learn';
-import { Quiz } from './pages/Quiz';
+import { Quiz } from './pages/quiz';
 import { Favorites } from './pages/Favorites';
 
 export default function App() {
