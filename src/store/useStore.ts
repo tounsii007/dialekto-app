@@ -3,6 +3,13 @@ import { persist } from 'zustand/middleware';
 import { useShallow } from 'zustand/react/shallow';
 
 export type Theme = 'light' | 'dark' | 'auto';
+export type Lernstand = 0 | 1 | 2 | 3;
+
+const MASTERED_STAND: Lernstand = 3;
+const MAX_ACTIVITY_DAYS = 365;
+const MAX_QUIZ_HISTORY = 50;
+const MS_PER_DAY = 86_400_000;
+const PERSIST_NAME = 'dialekto-state-v3';
 
 interface QuizResult {
   score: number;
@@ -13,10 +20,12 @@ interface QuizResult {
 
 interface State {
   theme: Theme;
-  favoriten: string[]; // "dialektId.ausdruckId"
-  gelernt: Record<string, { stand: 0 | 1 | 2 | 3; last: number }>;
+  /** Stored as `${dialektId}.${ausdruckId}` */
+  favoriten: string[];
+  gelernt: Record<string, { stand: Lernstand; last: number }>;
   streak: { count: number; lastDay: string | null };
-  activityDays: string[]; // ISO-Daten aktiver Tage
+  /** ISO-keyed days the user was active. Rolling window of MAX_ACTIVITY_DAYS. */
+  activityDays: string[];
   quizHistory: QuizResult[];
   lernStats: { total: number; korrekt: number };
 
@@ -24,23 +33,34 @@ interface State {
   cycleTheme: () => Theme;
   toggleFavorit: (dialektId: string, ausdruckId: string) => boolean;
   isFavorit: (dialektId: string, ausdruckId: string) => boolean;
-  setLernstand: (dialektId: string, ausdruckId: string, stand: 0 | 1 | 2 | 3) => void;
-  getLernstand: (dialektId: string, ausdruckId: string) => number;
+  setLernstand: (dialektId: string, ausdruckId: string, stand: Lernstand) => void;
+  getLernstand: (dialektId: string, ausdruckId: string) => Lernstand;
   registerStreak: () => number;
   saveQuizResult: (score: number, total: number, dialektId: string) => void;
 }
 
-const todayKey = () => {
+const todayKey = (): string => {
   const d = new Date();
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 };
-const dayDiff = (a: string | null, b: string) => {
-  if (!a) return Infinity;
-  const [ay, am, ad] = a.split('-').map(Number);
-  const [by, bm, bd] = b.split('-').map(Number);
-  return Math.round((+new Date(by, bm - 1, bd) - +new Date(ay, am - 1, ad)) / 86400000);
+
+const daysBetween = (from: string | null, to: string): number => {
+  if (!from) return Infinity;
+  const [fy, fm, fd] = from.split('-').map(Number);
+  const [ty, tm, td] = to.split('-').map(Number);
+  const fromMs = new Date(fy, fm - 1, fd).getTime();
+  const toMs = new Date(ty, tm - 1, td).getTime();
+  return Math.round((toMs - fromMs) / MS_PER_DAY);
 };
-const favKey = (d: string, a: string) => `${d}.${a}`;
+
+const expressionKey = (dialektId: string, ausdruckId: string): string =>
+  `${dialektId}.${ausdruckId}`;
+
+const nextTheme = (current: Theme): Theme => {
+  if (current === 'light') return 'dark';
+  if (current === 'dark') return 'auto';
+  return 'light';
+};
 
 export const useStore = create<State>()(
   persist(
@@ -54,80 +74,107 @@ export const useStore = create<State>()(
       lernStats: { total: 0, korrekt: 0 },
 
       setTheme: (t) => set({ theme: t }),
+
       cycleTheme: () => {
-        const cur = get().theme;
-        const next: Theme = cur === 'light' ? 'dark' : cur === 'dark' ? 'auto' : 'light';
+        const next = nextTheme(get().theme);
         set({ theme: next });
         return next;
       },
 
-      toggleFavorit: (d, a) => {
-        const k = favKey(d, a);
-        const cur = get().favoriten;
-        const i = cur.indexOf(k);
-        if (i >= 0) {
-          set({ favoriten: cur.filter((x) => x !== k) });
-          return false;
-        }
-        set({ favoriten: [...cur, k] });
-        return true;
+      toggleFavorit: (dialektId, ausdruckId) => {
+        const key = expressionKey(dialektId, ausdruckId);
+        const current = get().favoriten;
+        const isCurrentlyFavorit = current.includes(key);
+        set({
+          favoriten: isCurrentlyFavorit
+            ? current.filter((k) => k !== key)
+            : [...current, key],
+        });
+        return !isCurrentlyFavorit;
       },
-      isFavorit: (d, a) => get().favoriten.includes(favKey(d, a)),
 
-      setLernstand: (d, a, stand) => {
-        const k = favKey(d, a);
-        set({ gelernt: { ...get().gelernt, [k]: { stand, last: Date.now() } } });
+      isFavorit: (dialektId, ausdruckId) =>
+        get().favoriten.includes(expressionKey(dialektId, ausdruckId)),
+
+      setLernstand: (dialektId, ausdruckId, stand) => {
+        const key = expressionKey(dialektId, ausdruckId);
+        set({
+          gelernt: { ...get().gelernt, [key]: { stand, last: Date.now() } },
+        });
         get().registerStreak();
       },
-      getLernstand: (d, a) => get().gelernt[favKey(d, a)]?.stand ?? 0,
+
+      getLernstand: (dialektId, ausdruckId) =>
+        get().gelernt[expressionKey(dialektId, ausdruckId)]?.stand ?? 0,
 
       registerStreak: () => {
         const today = todayKey();
-        const s = get().streak;
-        const days = get().activityDays;
-        const updatedDays = days.includes(today) ? days : [...days, today].slice(-365);
-        if (s.lastDay === today) {
+        const { streak, activityDays } = get();
+
+        const updatedDays = activityDays.includes(today)
+          ? activityDays
+          : [...activityDays, today].slice(-MAX_ACTIVITY_DAYS);
+
+        // Already counted today — nothing to update except the activity ledger.
+        if (streak.lastDay === today) {
           set({ activityDays: updatedDays });
-          return s.count;
+          return streak.count;
         }
-        const diff = dayDiff(s.lastDay, today);
-        let count = s.count;
-        if (diff === 1) count++;
-        else if (diff > 1) count = 1;
-        else count = count || 1;
-        set({ streak: { count, lastDay: today }, activityDays: updatedDays });
-        return count;
+
+        const diff = daysBetween(streak.lastDay, today);
+        let nextCount: number;
+        if (diff === 1) {
+          nextCount = streak.count + 1;
+        } else if (diff > 1) {
+          // gap or first-ever interaction (lastDay null → diff Infinity hits this)
+          nextCount = 1;
+        } else {
+          // Negative diff would only happen with clock skew — keep current
+          // streak rather than resetting on a phantom "yesterday".
+          nextCount = Math.max(streak.count, 1);
+        }
+
+        set({
+          streak: { count: nextCount, lastDay: today },
+          activityDays: updatedDays,
+        });
+        return nextCount;
       },
 
       saveQuizResult: (score, total, dialektId) => {
-        const history = [...get().quizHistory, { score, total, dialektId, date: Date.now() }];
-        if (history.length > 50) history.shift();
+        const { quizHistory, lernStats } = get();
+        const updatedHistory = [
+          ...quizHistory,
+          { score, total, dialektId, date: Date.now() },
+        ].slice(-MAX_QUIZ_HISTORY);
+
         set({
-          quizHistory: history,
+          quizHistory: updatedHistory,
           lernStats: {
-            total: get().lernStats.total + total,
-            korrekt: get().lernStats.korrekt + score
-          }
+            total: lernStats.total + total,
+            korrekt: lernStats.korrekt + score,
+          },
         });
-      }
+      },
     }),
-    { name: 'dialekto-state-v3' }
-  )
+    { name: PERSIST_NAME },
+  ),
 );
 
 export function useLernStats() {
   return useStore(
     useShallow((s) => {
       const entries = Object.values(s.gelernt);
-      const gelernt = entries.filter((e) => e.stand >= 3).length;
-      const inArbeit = entries.filter((e) => e.stand > 0 && e.stand < 3).length;
+      const gelernt = entries.filter((e) => e.stand >= MASTERED_STAND).length;
+      const inArbeit = entries.filter((e) => e.stand > 0 && e.stand < MASTERED_STAND).length;
       return { gelernt, inArbeit, gesamt: entries.length };
-    })
+    }),
   );
 }
 
-export function useQuizGenauigkeit() {
-  return useStore((s) =>
-    s.lernStats.total === 0 ? 0 : Math.round((s.lernStats.korrekt / s.lernStats.total) * 100)
-  );
+export function useQuizGenauigkeit(): number {
+  return useStore((s) => {
+    if (s.lernStats.total === 0) return 0;
+    return Math.round((s.lernStats.korrekt / s.lernStats.total) * 100);
+  });
 }
