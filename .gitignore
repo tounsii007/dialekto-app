@@ -16,6 +16,7 @@ build
 !.vscode/launch.json
 !.vscode/tasks.json
 .idea
+.claude/
 .DS_Store
 *.suo
 *.ntvs*
