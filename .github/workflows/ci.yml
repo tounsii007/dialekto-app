@@ -40,6 +40,44 @@ jobs:
       - name: Type-check + build
         run: npm run build
 
+      - name: Tests + coverage
+        run: npm run test:coverage
+
+      - name: Enforce coverage thresholds
+        # Fails the job if any coverage metric falls below the threshold.
+        # Numbers are conservative starts — bump them as the suite grows.
+        # If the workspace lacks coverage-summary.json (no coverage run yet),
+        # skip the gate rather than fail the build noisily.
+        run: |
+          if [ ! -f coverage/coverage-summary.json ]; then
+            echo "::warning::No coverage-summary.json found — skipping threshold check"
+            exit 0
+          fi
+          node -e "
+            const cov = require('./coverage/coverage-summary.json').total;
+            const minimums = { lines: 30, statements: 30, functions: 30, branches: 30 };
+            let fail = false;
+            for (const [k, min] of Object.entries(minimums)) {
+              const pct = cov[k]?.pct ?? 0;
+              const ok = pct >= min;
+              console.log(\`  \${k.padEnd(11)} \${pct.toFixed(1)}% (min \${min}%) \${ok ? '✓' : '✗'}\`);
+              if (!ok) fail = true;
+            }
+            if (fail) {
+              console.error('Coverage below threshold');
+              process.exit(1);
+            }
+          "
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 14
+          if-no-files-found: ignore
+
       - name: Upload dist/ artifact
         uses: actions/upload-artifact@v4
         with:
