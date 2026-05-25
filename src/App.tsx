@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Header } from './components/Header';
@@ -7,6 +7,7 @@ import { BottomNav } from './components/BottomNav';
 import { CommandPalette } from './components/CommandPalette';
 import { Toaster } from './components/ui/Toaster';
 import { useTheme } from './hooks/useTheme';
+import { useGlobalShortcuts } from './hooks/useGlobalShortcuts';
 import { useStore } from './store/useStore';
 
 import { Home } from './pages/home';
@@ -16,48 +17,38 @@ import { Learn } from './pages/learn';
 import { Quiz } from './pages/quiz';
 import { Favorites } from './pages/Favorites';
 
+const PAGE_TRANSITION = {
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
+};
+
 export default function App() {
   useTheme();
   const registerStreak = useStore((s) => s.registerStreak);
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
 
-  useEffect(() => { registerStreak(); }, [registerStreak]);
-
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      const tag = (e.target as HTMLElement)?.tagName;
-      const typing = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement)?.isContentEditable;
+    registerStreak();
+  }, [registerStreak]);
 
-      // Cmd/Ctrl+K opens command palette anywhere
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setSearchOpen((o) => !o);
-        return;
-      }
+  const togglePalette = useCallback(() => setSearchOpen((o) => !o), []);
+  const openSearch = useCallback(() => setSearchOpen(true), []);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
 
-      if (typing) return;
-      if (e.key === '/') {
-        e.preventDefault();
-        setSearchOpen(true);
-      }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  useGlobalShortcuts({
+    onTogglePalette: togglePalette,
+    onOpenSearch: openSearch,
+  });
 
   return (
     <div className="min-h-screen flex flex-col">
       <Background />
-      <Header onOpenSearch={() => setSearchOpen(true)} />
+      <Header onOpenSearch={openSearch} />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-5 py-6 sm:py-8 pb-28 md:pb-12">
-        <motion.div
-          key={location.pathname}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: .35, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <motion.div key={location.pathname} {...PAGE_TRANSITION}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/entdecken" element={<Discover />} />
@@ -72,7 +63,9 @@ export default function App() {
 
       <footer className="hidden md:block border-t border-app text-xs text-muted py-6 px-5">
         <div className="max-w-7xl mx-auto flex justify-between flex-wrap gap-2">
-          <span>Dialekto · Mit <span className="text-rose-500">♥</span> für die deutsche Sprachvielfalt</span>
+          <span>
+            Dialekto · Mit <span className="text-rose-500">♥</span> für die deutsche Sprachvielfalt
+          </span>
           <span className="font-mono opacity-70 flex items-center gap-1.5">
             v2.1
             <span className="w-1 h-1 rounded-full bg-current" />
@@ -82,7 +75,7 @@ export default function App() {
       </footer>
 
       <BottomNav />
-      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <CommandPalette open={searchOpen} onClose={closeSearch} />
       <Toaster />
     </div>
   );
