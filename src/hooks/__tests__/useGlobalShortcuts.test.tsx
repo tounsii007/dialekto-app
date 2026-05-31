@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useGlobalShortcuts } from '../useGlobalShortcuts';
 
@@ -9,12 +9,12 @@ function dispatchKey(target: EventTarget, init: KeyboardEventInit) {
 }
 
 describe('useGlobalShortcuts', () => {
-  let onTogglePalette: ReturnType<typeof vi.fn>;
-  let onOpenSearch: ReturnType<typeof vi.fn>;
+  let onTogglePalette: Mock<() => void>;
+  let onOpenSearch: Mock<() => void>;
 
   beforeEach(() => {
-    onTogglePalette = vi.fn();
-    onOpenSearch = vi.fn();
+    onTogglePalette = vi.fn<() => void>();
+    onOpenSearch = vi.fn<() => void>();
   });
 
   afterEach(() => {
@@ -68,7 +68,9 @@ describe('useGlobalShortcuts', () => {
   it('does NOT open search on `/` when focus is in a contenteditable', () => {
     renderHook(() => useGlobalShortcuts({ onTogglePalette, onOpenSearch }));
     const div = document.createElement('div');
-    div.contentEditable = 'true';
+    // setAttribute statt der IDL-Property: jsdom spiegelt `contentEditable`
+    // nicht zuverlässig aufs Attribut, der Hook prüft beides.
+    div.setAttribute('contenteditable', 'true');
     div.tabIndex = 0;
     document.body.appendChild(div);
     div.focus();
@@ -95,9 +97,7 @@ describe('useGlobalShortcuts', () => {
   });
 
   it('cleans up listener on unmount', () => {
-    const { unmount } = renderHook(() =>
-      useGlobalShortcuts({ onTogglePalette, onOpenSearch }),
-    );
+    const { unmount } = renderHook(() => useGlobalShortcuts({ onTogglePalette, onOpenSearch }));
     unmount();
     dispatchKey(window, { key: 'k', ctrlKey: true });
     expect(onTogglePalette).not.toHaveBeenCalled();

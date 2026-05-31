@@ -10,7 +10,12 @@ interface UseGlobalShortcutsOptions {
 const isTypingTarget = (target: EventTarget | null): boolean => {
   if (!(target instanceof HTMLElement)) return false;
   const tag = target.tagName;
-  return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return true;
+  if (target.isContentEditable) return true;
+  // Fallback auf das Attribut: `isContentEditable` hängt vom Layout ab und ist
+  // unter jsdom (Tests) nicht zuverlässig — das Attribut hingegen schon.
+  const ce = target.getAttribute('contenteditable');
+  return ce === '' || ce === 'true' || ce === 'plaintext-only';
 };
 
 /**

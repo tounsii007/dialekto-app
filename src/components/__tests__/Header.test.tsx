@@ -6,7 +6,7 @@ import { Header } from '../Header';
 import { useStore } from '../../store/useStore';
 
 function renderHeader(initialEntries: string[] = ['/']) {
-  const onOpenSearch = vi.fn();
+  const onOpenSearch = vi.fn<() => void>();
   const utils = render(
     <MemoryRouter initialEntries={initialEntries}>
       <Header onOpenSearch={onOpenSearch} />

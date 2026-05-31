@@ -13,20 +13,24 @@ export function DialektDetail() {
 
   const [query, setQuery] = useState('');
   const [cat, setCat] = useState<string>('all');
+  // Hooks müssen vor jedem early return stehen (react-hooks/rules-of-hooks).
+  // Der Hook toleriert ein undefiniertes Dialekt-Objekt (→ leere Listen).
+  const { usedCats, filtered } = useFilteredExpressions(d, query, cat);
 
   if (!d) {
     return (
       <div className="text-center py-20">
         <div className="text-5xl mb-4">🚧</div>
         <p className="text-muted mb-6">Dialekt nicht gefunden.</p>
-        <Link to="/entdecken" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-violet-600 text-white font-semibold">
+        <Link
+          to="/entdecken"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-violet-600 text-white font-semibold"
+        >
           <ArrowLeft size={16} /> Zur Übersicht
         </Link>
       </div>
     );
   }
-
-  const { usedCats, filtered } = useFilteredExpressions(d, query, cat);
 
   return (
     <div>
