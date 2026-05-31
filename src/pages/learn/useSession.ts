@@ -18,7 +18,7 @@ function buildCards(source: string): { cards: AusdruckMitDialekt[]; title: strin
     dialektName: d.name,
     dialektFlag: d.flag,
     dialektFarbe: d.farbe,
-    dialektGradient: d.gradient
+    dialektGradient: d.gradient,
   }));
   return { cards, title: d.name };
 }
@@ -37,7 +37,7 @@ export function useSession() {
       cards: shuffle(built.cards),
       idx: 0,
       flipped: false,
-      rated: { easy: 0, med: 0, hard: 0 }
+      rated: { easy: 0, med: 0, hard: 0 },
     });
   }, []);
 
@@ -50,18 +50,21 @@ export function useSession() {
     setSession((s) => (s ? { ...s, flipped: !s.flipped } : s));
   }, []);
 
-  const rate = useCallback((stand: Rating) => {
-    setSession((s) => {
-      if (!s) return s;
-      const c = s.cards[s.idx];
-      setLernstand(c.dialektId, c.id, stand);
-      const rated = { ...s.rated };
-      if (stand === 3) rated.easy++;
-      else if (stand === 2) rated.med++;
-      else rated.hard++;
-      return { ...s, idx: s.idx + 1, flipped: false, rated };
-    });
-  }, [setLernstand]);
+  const rate = useCallback(
+    (stand: Rating) => {
+      setSession((s) => {
+        if (!s) return s;
+        const c = s.cards[s.idx];
+        setLernstand(c.dialektId, c.id, stand);
+        const rated = { ...s.rated };
+        if (stand === 3) rated.easy++;
+        else if (stand === 2) rated.med++;
+        else rated.hard++;
+        return { ...s, idx: s.idx + 1, flipped: false, rated };
+      });
+    },
+    [setLernstand],
+  );
 
   const prev = useCallback(() => {
     setSession((s) => (s && s.idx > 0 ? { ...s, idx: s.idx - 1, flipped: false } : s));

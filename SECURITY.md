@@ -22,17 +22,17 @@ A useful report includes:
 Dialekto is a **fully client-side React/Vite app** — no backend, no
 auth, no remote storage. The attack surface is small but real.
 
-| Class | In-scope? | Notes |
-|---|---|---|
-| XSS via user-typed strings rendered as `dangerouslySetInnerHTML` | ✅ High | Should never happen — flag any `dangerouslySetInnerHTML` we ship |
-| Prototype-pollution attacks via `localStorage` payloads | ✅ Medium | Zustand persistence reads localStorage on startup; tampered keys must not crash or escalate |
-| Open-redirect via router-state pushed by malicious link | ✅ Medium | React Router DOM routes are static; report any dynamic route from user input |
-| Vulnerabilities in `react`, `react-router-dom`, `framer-motion`, `zustand`, `cmdk` | ✅ In-scope | Tracked via Dependabot |
-| Vulnerabilities in Vite, TypeScript, Tailwind, ESLint dev-deps | ✅ Low-priority | Build-time only — not a runtime risk for users, but still worth fixing |
-| Service Worker that caches a stale malicious version | ✅ In-scope | The SW lives at `/sw.js` if shipped; any cache-poisoning angle is a finding |
-| Issues in the upstream Vite / React / Tailwind libs | ❌ Out-of-scope | Report upstream |
-| Data integrity in user-contributed dialect content | ⚠️ Editorial | Inappropriate strings in the dataset are reviewed via PR, not security |
-| User asking for offensive content via the data | ⚠️ Out-of-scope | The dataset documents Schimpfwörter as cultural artifacts — see CODE_OF_CONDUCT |
+| Class                                                                              | In-scope?       | Notes                                                                                       |
+| ---------------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------- |
+| XSS via user-typed strings rendered as `dangerouslySetInnerHTML`                   | ✅ High         | Should never happen — flag any `dangerouslySetInnerHTML` we ship                            |
+| Prototype-pollution attacks via `localStorage` payloads                            | ✅ Medium       | Zustand persistence reads localStorage on startup; tampered keys must not crash or escalate |
+| Open-redirect via router-state pushed by malicious link                            | ✅ Medium       | React Router DOM routes are static; report any dynamic route from user input                |
+| Vulnerabilities in `react`, `react-router-dom`, `framer-motion`, `zustand`, `cmdk` | ✅ In-scope     | Tracked via Dependabot                                                                      |
+| Vulnerabilities in Vite, TypeScript, Tailwind, ESLint dev-deps                     | ✅ Low-priority | Build-time only — not a runtime risk for users, but still worth fixing                      |
+| Service Worker that caches a stale malicious version                               | ✅ In-scope     | The SW lives at `/sw.js` if shipped; any cache-poisoning angle is a finding                 |
+| Issues in the upstream Vite / React / Tailwind libs                                | ❌ Out-of-scope | Report upstream                                                                             |
+| Data integrity in user-contributed dialect content                                 | ⚠️ Editorial    | Inappropriate strings in the dataset are reviewed via PR, not security                      |
+| User asking for offensive content via the data                                     | ⚠️ Out-of-scope | The dataset documents Schimpfwörter as cultural artifacts — see CODE_OF_CONDUCT             |
 
 ## Hardening checklist (developer-facing)
 
@@ -57,12 +57,12 @@ there's nothing to delete server-side.
 
 ## Response timeline
 
-| Severity  | Acknowledgement | Fix target |
-|-----------|----------------|-----------|
-| Critical  | 1 business day  | 7 days    |
-| High      | 2 business days | 14 days   |
-| Medium    | 3 business days | 30 days   |
-| Low       | 5 business days | 90 days   |
+| Severity | Acknowledgement | Fix target |
+| -------- | --------------- | ---------- |
+| Critical | 1 business day  | 7 days     |
+| High     | 2 business days | 14 days    |
+| Medium   | 3 business days | 30 days    |
+| Low      | 5 business days | 90 days    |
 
 ## Supported versions
 

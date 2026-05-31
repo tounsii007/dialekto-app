@@ -26,20 +26,35 @@ export function StreakHeatmap() {
   }, [activitySet]);
 
   // Group into weeks of 7
-  const weeks: typeof cells[] = [];
+  const weeks: (typeof cells)[] = [];
   for (let i = 0; i < cells.length; i += 7) {
     weeks.push(cells.slice(i, i + 7));
   }
 
   const total = activityDays.length;
-  const monthLabels = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  const monthLabels = [
+    'Jan',
+    'Feb',
+    'Mär',
+    'Apr',
+    'Mai',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Okt',
+    'Nov',
+    'Dez',
+  ];
 
   return (
     <div className="rounded-2xl border border-app bg-elev p-5">
       <div className="flex items-center justify-between mb-4">
         <div>
           <div className="font-serif text-lg font-semibold text-app">Aktivität</div>
-          <div className="text-xs text-muted">Letzte {DAYS} Tage · {total} aktive Tage</div>
+          <div className="text-xs text-muted">
+            Letzte {DAYS} Tage · {total} aktive Tage
+          </div>
         </div>
         <div className="flex items-center gap-1.5 text-xs text-muted">
           <span>Weniger</span>
@@ -48,13 +63,14 @@ export function StreakHeatmap() {
               key={l}
               className="w-3 h-3 rounded-sm"
               style={{
-                background: l === 0
-                  ? 'var(--bg-soft)'
-                  : l === 1
-                  ? 'rgb(167 139 250 / .35)'
-                  : l === 2
-                  ? 'rgb(139 92 246 / .65)'
-                  : 'rgb(124 58 237)'
+                background:
+                  l === 0
+                    ? 'var(--bg-soft)'
+                    : l === 1
+                      ? 'rgb(167 139 250 / .35)'
+                      : l === 2
+                        ? 'rgb(139 92 246 / .65)'
+                        : 'rgb(124 58 237)',
               }}
             />
           ))}
@@ -77,7 +93,7 @@ export function StreakHeatmap() {
                   style={{
                     background: cell.active ? 'rgb(124 58 237)' : 'var(--bg-soft)',
                     outline: isToday ? '1.5px solid rgb(167 139 250)' : 'none',
-                    outlineOffset: '1px'
+                    outlineOffset: '1px',
                   }}
                   title={`${cell.date.toLocaleDateString('de-DE')}${cell.active ? ' · aktiv' : ''}`}
                 />

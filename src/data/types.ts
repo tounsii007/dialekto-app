@@ -1,7 +1,16 @@
 export type KategorieId =
-  | 'begruessung' | 'alltag' | 'essen' | 'menschen'
-  | 'gefuehle' | 'natur' | 'redensart' | 'schimpf'
-  | 'zahlen' | 'orte' | 'arbeit' | 'feiern';
+  | 'begruessung'
+  | 'alltag'
+  | 'essen'
+  | 'menschen'
+  | 'gefuehle'
+  | 'natur'
+  | 'redensart'
+  | 'schimpf'
+  | 'zahlen'
+  | 'orte'
+  | 'arbeit'
+  | 'feiern';
 
 export interface Ausdruck {
   id: string;
@@ -19,12 +28,12 @@ export interface Dialekt {
   name: string;
   region: string;
   bundesland: string;
-  flag: string;        // Emoji
-  farbe: string;       // hex
+  flag: string; // Emoji
+  farbe: string; // hex
   gradient: [string, string]; // hex pair for gradients
   beschreibung: string;
   sprecher: string;
-  fact?: string;       // kleines Fun-Fact
+  fact?: string; // kleines Fun-Fact
   ausdruecke: Ausdruck[];
 }
 

@@ -4,11 +4,11 @@ import { Home, Compass, BookOpen, Target, Heart } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 const items = [
-  { to: '/',          label: 'Start',       Icon: Home,     end: true },
-  { to: '/entdecken', label: 'Entdecken',   Icon: Compass },
-  { to: '/lernen',    label: 'Lernen',      Icon: BookOpen },
-  { to: '/quiz',      label: 'Quiz',        Icon: Target },
-  { to: '/favoriten', label: 'Favoriten',   Icon: Heart }
+  { to: '/', label: 'Start', Icon: Home, end: true },
+  { to: '/entdecken', label: 'Entdecken', Icon: Compass },
+  { to: '/lernen', label: 'Lernen', Icon: BookOpen },
+  { to: '/quiz', label: 'Quiz', Icon: Target },
+  { to: '/favoriten', label: 'Favoriten', Icon: Heart },
 ];
 
 export function BottomNav() {
@@ -25,14 +25,14 @@ export function BottomNav() {
               end={end}
               className={cn(
                 'relative flex flex-col items-center gap-0.5 px-2.5 py-2 flex-1 rounded-xl transition-colors',
-                active ? 'text-white' : 'text-soft'
+                active ? 'text-white' : 'text-soft',
               )}
             >
               {active && (
                 <motion.div
                   layoutId="bottomPill"
                   className="absolute inset-0 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-md shadow-violet-500/40"
-                  transition={{ type: 'spring', bounce: .2, duration: .5 }}
+                  transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
                 />
               )}
               <Icon size={18} className="relative z-10" strokeWidth={2.2} />

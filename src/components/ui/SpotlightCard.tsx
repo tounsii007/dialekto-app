@@ -4,8 +4,8 @@ import { cn } from '../../lib/utils';
 interface SpotlightCardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   color?: string;
-  intensity?: number;     // 0..1
-  size?: number;          // px Radius
+  intensity?: number; // 0..1
+  size?: number; // px Radius
   borderGlow?: boolean;
   className?: string;
 }
@@ -45,12 +45,14 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn('relative isolate overflow-hidden group', className)}
-      style={{
-        '--spot-color': color,
-        '--spot-size': `${size}px`,
-        '--spot-intensity': intensity,
-        '--spot-opacity': 0
-      } as React.CSSProperties}
+      style={
+        {
+          '--spot-color': color,
+          '--spot-size': `${size}px`,
+          '--spot-intensity': intensity,
+          '--spot-opacity': 0,
+        } as React.CSSProperties
+      }
       {...rest}
     >
       {/* Spotlight layer */}
@@ -59,7 +61,7 @@ export function SpotlightCard({
         style={{
           opacity: 'var(--spot-opacity)',
           background:
-            'radial-gradient(var(--spot-size) circle at var(--mx) var(--my), color-mix(in srgb, var(--spot-color) calc(var(--spot-intensity) * 100%), transparent), transparent 60%)'
+            'radial-gradient(var(--spot-size) circle at var(--mx) var(--my), color-mix(in srgb, var(--spot-color) calc(var(--spot-intensity) * 100%), transparent), transparent 60%)',
         }}
       />
       {/* Border glow */}
@@ -74,7 +76,7 @@ export function SpotlightCard({
             maskComposite: 'exclude',
             WebkitMask: 'linear-gradient(#000, #000) content-box, linear-gradient(#000, #000)',
             WebkitMaskComposite: 'xor',
-            padding: '1px'
+            padding: '1px',
           }}
         />
       )}

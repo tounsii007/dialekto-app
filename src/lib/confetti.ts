@@ -13,7 +13,7 @@ export function celebrate(intensity: 'small' | 'medium' | 'big' = 'medium') {
     confetti({
       ...defaults,
       ...opts,
-      particleCount: Math.floor(count * particleRatio)
+      particleCount: Math.floor(count * particleRatio),
     });
   }
 
@@ -28,8 +28,8 @@ export function sideCannons() {
   const end = Date.now() + 1000;
   const colors = ['#8b5cf6', '#ec4899'];
   (function frame() {
-    confetti({ particleCount: 4, angle: 60,  spread: 55, origin: { x: 0 },   colors });
-    confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 },   colors });
+    confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 }, colors });
+    confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 }, colors });
     if (Date.now() < end) requestAnimationFrame(frame);
   })();
 }

@@ -17,7 +17,7 @@ export function Chip({ children, active, onClick, color }: ChipProps) {
         'px-4 py-1.5 rounded-full text-sm font-medium border transition-all inline-flex items-center gap-1.5',
         active
           ? 'text-white border-transparent shadow-md'
-          : 'bg-elev border-app text-soft hover:border-strong hover:text-app'
+          : 'bg-elev border-app text-soft hover:border-strong hover:text-app',
       )}
       style={active && color ? { backgroundColor: color } : undefined}
     >

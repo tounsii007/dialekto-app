@@ -9,14 +9,18 @@ export function ScoreRing({ pct }: { pct: number }) {
     <div className="relative w-48 h-48 mx-auto">
       <svg viewBox="0 0 160 160" className="w-full h-full -rotate-90">
         <circle
-          cx="80" cy="80" r={RADIUS}
+          cx="80"
+          cy="80"
+          r={RADIUS}
           fill="none"
           stroke="currentColor"
           strokeWidth="10"
           className="text-soft opacity-30"
         />
         <motion.circle
-          cx="80" cy="80" r={RADIUS}
+          cx="80"
+          cy="80"
+          r={RADIUS}
           fill="none"
           stroke="url(#scoreGrad)"
           strokeWidth="10"

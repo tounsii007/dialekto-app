@@ -91,10 +91,7 @@ export function QuizResultScreen({ quiz, onRestart, onBack }: Props) {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.6 + i * 0.04, type: 'spring', stiffness: 320 }}
-            className={cn(
-              'w-3 h-3 rounded-full',
-              h.correct ? 'bg-emerald-500' : 'bg-rose-500'
-            )}
+            className={cn('w-3 h-3 rounded-full', h.correct ? 'bg-emerald-500' : 'bg-rose-500')}
           />
         ))}
       </motion.div>

@@ -117,7 +117,10 @@ function DifficultyDots({ level }: { level: number }) {
   const filled = Math.max(0, Math.min(MAX_DIFFICULTY, level));
   const empty = MAX_DIFFICULTY - filled;
   return (
-    <span className="text-[10px] font-mono text-muted" aria-label={`Schwierigkeit ${filled} von ${MAX_DIFFICULTY}`}>
+    <span
+      className="text-[10px] font-mono text-muted"
+      aria-label={`Schwierigkeit ${filled} von ${MAX_DIFFICULTY}`}
+    >
       {'●'.repeat(filled)}
       <span className="opacity-30">{'●'.repeat(empty)}</span>
     </span>

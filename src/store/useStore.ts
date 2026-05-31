@@ -86,9 +86,7 @@ export const useStore = create<State>()(
         const current = get().favoriten;
         const isCurrentlyFavorit = current.includes(key);
         set({
-          favoriten: isCurrentlyFavorit
-            ? current.filter((k) => k !== key)
-            : [...current, key],
+          favoriten: isCurrentlyFavorit ? current.filter((k) => k !== key) : [...current, key],
         });
         return !isCurrentlyFavorit;
       },

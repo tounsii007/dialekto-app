@@ -13,7 +13,7 @@ const ANSWER_REVEAL_MS = 1000;
 let lastSavedQuizId: number | null = null;
 function saveResultOnce(
   quiz: QuizState,
-  save: (score: number, total: number, dialektId: string) => void
+  save: (score: number, total: number, dialektId: string) => void,
 ) {
   const id = quiz.questions.length * 1000 + quiz.score;
   if (lastSavedQuizId === id) return;
@@ -43,7 +43,7 @@ export function Quiz() {
         ...q,
         selected: chosen,
         score: correct ? q.score + 1 : q.score,
-        history: [...q.history, { correct }]
+        history: [...q.history, { correct }],
       };
     });
     setTimeout(() => {
@@ -76,7 +76,5 @@ export function Quiz() {
       />
     );
   }
-  return (
-    <QuizQuestionScreen quiz={quiz} onAnswer={answer} onBack={() => setQuiz(null)} />
-  );
+  return <QuizQuestionScreen quiz={quiz} onAnswer={answer} onBack={() => setQuiz(null)} />;
 }

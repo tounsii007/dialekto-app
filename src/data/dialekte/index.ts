@@ -25,11 +25,11 @@ export const DIALEKTE: Dialekt[] = [
   wienerisch,
   fraenkisch,
   pfaelzisch,
-  ruhrgebiet
+  ruhrgebiet,
 ];
 
 export const DIALEKT_INDEX: Record<string, Dialekt> = Object.fromEntries(
-  DIALEKTE.map((d) => [d.id, d])
+  DIALEKTE.map((d) => [d.id, d]),
 );
 
 export const ALLE_AUSDRUECKE: AusdruckMitDialekt[] = DIALEKTE.flatMap((d) =>
@@ -39,8 +39,8 @@ export const ALLE_AUSDRUECKE: AusdruckMitDialekt[] = DIALEKTE.flatMap((d) =>
     dialektName: d.name,
     dialektFlag: d.flag,
     dialektFarbe: d.farbe,
-    dialektGradient: d.gradient
-  }))
+    dialektGradient: d.gradient,
+  })),
 );
 
 export function getDialekt(id?: string) {

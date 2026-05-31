@@ -4,7 +4,10 @@ import { ArrowUpRight } from 'lucide-react';
 import type { Dialekt } from '../data/types';
 import { SpotlightCard } from './ui/SpotlightCard';
 
-interface Props { dialekt: Dialekt; index?: number }
+interface Props {
+  dialekt: Dialekt;
+  index?: number;
+}
 
 export function DialektCard({ dialekt: d, index = 0 }: Props) {
   return (
@@ -45,8 +48,12 @@ export function DialektCard({ dialekt: d, index = 0 }: Props) {
               </span>
             </div>
 
-            <h3 className="font-serif text-2xl font-semibold tracking-tight text-app mb-1">{d.name}</h3>
-            <p className="text-[11px] uppercase tracking-[.14em] font-medium text-muted mb-3">{d.region}</p>
+            <h3 className="font-serif text-2xl font-semibold tracking-tight text-app mb-1">
+              {d.name}
+            </h3>
+            <p className="text-[11px] uppercase tracking-[.14em] font-medium text-muted mb-3">
+              {d.region}
+            </p>
             <p className="text-sm text-soft line-clamp-2 mb-5">{d.beschreibung}</p>
 
             <div className="flex items-center justify-between pt-4 border-t border-app">
@@ -55,7 +62,9 @@ export function DialektCard({ dialekt: d, index = 0 }: Props) {
               </span>
               <span
                 className="w-9 h-9 grid place-items-center rounded-full text-white shadow-md group-hover:translate-x-1 transition-transform"
-                style={{ background: `linear-gradient(135deg, ${d.gradient[0]}, ${d.gradient[1]})` }}
+                style={{
+                  background: `linear-gradient(135deg, ${d.gradient[0]}, ${d.gradient[1]})`,
+                }}
               >
                 <ArrowUpRight size={16} strokeWidth={2.5} />
               </span>

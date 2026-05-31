@@ -14,7 +14,9 @@ export function DailyExpressionCard({ daily }: { daily: AusdruckMitDialekt }) {
       whileHover={{ y: -4 }}
       onClick={() => navigate(`/dialekt/${daily.dialektId}`)}
       className="md:col-span-2 relative text-left rounded-3xl p-8 text-white overflow-hidden min-h-[260px]"
-      style={{ background: `linear-gradient(135deg, ${daily.dialektGradient[0]}, ${daily.dialektGradient[1]})` }}
+      style={{
+        background: `linear-gradient(135deg, ${daily.dialektGradient[0]}, ${daily.dialektGradient[1]})`,
+      }}
     >
       <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-white/15 blur-3xl pointer-events-none" />
       <div className="absolute inset-0 opacity-[0.07] pointer-events-none noise" />
@@ -26,7 +28,9 @@ export function DailyExpressionCard({ daily }: { daily: AusdruckMitDialekt }) {
           {daily.ausdruck}
         </h2>
         <p className="text-lg sm:text-xl opacity-95 mb-3">↦ {daily.hochdeutsch}</p>
-        <p className="text-sm opacity-90 max-w-2xl leading-relaxed mb-auto line-clamp-2">{daily.bedeutung}</p>
+        <p className="text-sm opacity-90 max-w-2xl leading-relaxed mb-auto line-clamp-2">
+          {daily.bedeutung}
+        </p>
         <div className="flex items-center justify-between mt-6 flex-wrap gap-3">
           <span className="text-sm opacity-90 flex items-center gap-2">
             <span className="text-xl">{daily.dialektFlag}</span> {daily.dialektName}
@@ -34,7 +38,10 @@ export function DailyExpressionCard({ daily }: { daily: AusdruckMitDialekt }) {
           <div className="flex gap-2">
             <span
               role="button"
-              onClick={(e) => { e.stopPropagation(); speak(daily.ausdruck); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                speak(daily.ausdruck);
+              }}
               className="w-10 h-10 grid place-items-center rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur transition-colors cursor-pointer"
             >
               <Volume2 size={18} />

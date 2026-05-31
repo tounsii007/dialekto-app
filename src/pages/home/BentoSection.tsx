@@ -158,7 +158,13 @@ function BentoCaption({ children }: { children: ReactNode }) {
 function ProgressBar({ value, max }: { value: number; max: number }) {
   const pct = max > 0 ? Math.min((value / max) * 100, 100) : 0;
   return (
-    <div className="mt-3 h-1.5 rounded-full bg-soft overflow-hidden" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max}>
+    <div
+      className="mt-3 h-1.5 rounded-full bg-soft overflow-hidden"
+      role="progressbar"
+      aria-valuenow={value}
+      aria-valuemin={0}
+      aria-valuemax={max}
+    >
       <motion.div
         initial={{ width: 0 }}
         animate={{ width: `${pct}%` }}

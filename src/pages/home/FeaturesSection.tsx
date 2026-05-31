@@ -15,11 +15,31 @@ export function FeaturesSection() {
           Was du hier kannst
         </h3>
         <ul className="space-y-4">
-          <Feature icon="📖" title="Ausdrücke entdecken" text={`Browse durch ${totalExpressions} authentische Wörter aus 12 Regionen.`} />
-          <Feature icon="🃏" title="Karteikarten"        text="3D-Flip-Karten mit Bewertung — wie Anki, nur schöner." />
-          <Feature icon="🎯" title="Quiz"                text="Drei Modi: Dialekt→HD, HD→Dialekt, Region erraten." />
-          <Feature icon="🔊" title="Aussprache"          text="Höre dir Ausdrücke per Browser-Sprachsynthese vor." />
-          <Feature icon="🏆" title="Achievements & Streak" text="Schalte 11 Erfolge frei und halte deinen Lern-Streak." />
+          <Feature
+            icon="📖"
+            title="Ausdrücke entdecken"
+            text={`Browse durch ${totalExpressions} authentische Wörter aus 12 Regionen.`}
+          />
+          <Feature
+            icon="🃏"
+            title="Karteikarten"
+            text="3D-Flip-Karten mit Bewertung — wie Anki, nur schöner."
+          />
+          <Feature
+            icon="🎯"
+            title="Quiz"
+            text="Drei Modi: Dialekt→HD, HD→Dialekt, Region erraten."
+          />
+          <Feature
+            icon="🔊"
+            title="Aussprache"
+            text="Höre dir Ausdrücke per Browser-Sprachsynthese vor."
+          />
+          <Feature
+            icon="🏆"
+            title="Achievements & Streak"
+            text="Schalte 11 Erfolge frei und halte deinen Lern-Streak."
+          />
         </ul>
       </SpotlightCard>
 
@@ -29,12 +49,12 @@ export function FeaturesSection() {
           Power-Shortcuts
         </h3>
         <ul className="space-y-3 text-sm">
-          <Shortcut keys={['⌘', 'K']}     text="Command Palette öffnen" />
-          <Shortcut keys={['/']}           text="Suche schnell öffnen" />
-          <Shortcut keys={['Esc']}         text="Modal schließen" />
-          <Shortcut keys={['Space']}       text="Karteikarte umdrehen" />
-          <Shortcut keys={['1','2','3']}   text="Karten bewerten / Quiz" />
-          <Shortcut keys={['←','→']}       text="Karteikarten-Navigation" />
+          <Shortcut keys={['⌘', 'K']} text="Command Palette öffnen" />
+          <Shortcut keys={['/']} text="Suche schnell öffnen" />
+          <Shortcut keys={['Esc']} text="Modal schließen" />
+          <Shortcut keys={['Space']} text="Karteikarte umdrehen" />
+          <Shortcut keys={['1', '2', '3']} text="Karten bewerten / Quiz" />
+          <Shortcut keys={['←', '→']} text="Karteikarten-Navigation" />
         </ul>
       </SpotlightCard>
     </section>

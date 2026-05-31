@@ -10,14 +10,14 @@ type StatColor = 'emerald' | 'amber' | 'rose';
 
 const COLOR_CLASS: Record<StatColor, string> = {
   emerald: 'text-emerald-500',
-  amber:   'text-amber-500',
-  rose:    'text-rose-500'
+  amber: 'text-amber-500',
+  rose: 'text-rose-500',
 };
 
 const COLOR_DELAY: Record<StatColor, number> = {
   emerald: 0.2,
-  amber:   0.25,
-  rose:    0.3
+  amber: 0.25,
+  rose: 0.3,
 };
 
 interface Props {
@@ -56,8 +56,8 @@ export function SummaryScreen({ session, onRestart, onBack }: Props) {
 
       <div className="grid grid-cols-3 gap-4 mb-8">
         <SummaryStat label="Leicht ✓" value={session.rated.easy} color="emerald" />
-        <SummaryStat label="Mittel"    value={session.rated.med}  color="amber" />
-        <SummaryStat label="Schwer"    value={session.rated.hard} color="rose" />
+        <SummaryStat label="Mittel" value={session.rated.med} color="amber" />
+        <SummaryStat label="Schwer" value={session.rated.hard} color="rose" />
       </div>
 
       <div className="flex gap-3 justify-center flex-wrap">

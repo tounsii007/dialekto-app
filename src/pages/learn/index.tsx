@@ -21,12 +21,6 @@ export function Learn() {
     );
   }
   return (
-    <FlashcardScreen
-      session={session}
-      onFlip={flip}
-      onRate={rate}
-      onPrev={prev}
-      onBack={reset}
-    />
+    <FlashcardScreen session={session} onFlip={flip} onRate={rate} onPrev={prev} onBack={reset} />
   );
 }

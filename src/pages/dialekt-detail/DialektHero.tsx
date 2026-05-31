@@ -27,7 +27,7 @@ export function DialektHero({ d }: { d: Dialekt }) {
         <motion.div
           initial={{ scale: 0, rotate: -45 }}
           animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 15, delay: .1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 15, delay: 0.1 }}
           className="text-5xl sm:text-6xl drop-shadow-lg"
         >
           {d.flag}
@@ -38,7 +38,9 @@ export function DialektHero({ d }: { d: Dialekt }) {
       </div>
 
       <p className="text-base sm:text-lg opacity-95 mb-4">{d.region}</p>
-      <p className="text-sm sm:text-base opacity-95 max-w-3xl leading-relaxed mb-6">{d.beschreibung}</p>
+      <p className="text-sm sm:text-base opacity-95 max-w-3xl leading-relaxed mb-6">
+        {d.beschreibung}
+      </p>
 
       {d.fact && (
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/20 text-xs font-medium mb-6 backdrop-blur-sm">

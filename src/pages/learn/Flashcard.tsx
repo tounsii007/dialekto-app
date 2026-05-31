@@ -51,7 +51,7 @@ function FlashcardBack({ card }: { card: AusdruckMitDialekt }) {
         transform: 'rotateY(180deg)',
         backfaceVisibility: 'hidden',
         WebkitBackfaceVisibility: 'hidden',
-        background: `linear-gradient(135deg, ${card.dialektGradient[0]}, ${card.dialektGradient[1]})`
+        background: `linear-gradient(135deg, ${card.dialektGradient[0]}, ${card.dialektGradient[1]})`,
       }}
     >
       <div className="text-[10px] uppercase tracking-[.18em] opacity-70 mb-3 font-bold">
