@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Header } from './components/Header';
@@ -10,18 +10,29 @@ import { useTheme } from './hooks/useTheme';
 import { useGlobalShortcuts } from './hooks/useGlobalShortcuts';
 import { useStore } from './store/useStore';
 
-import { Home } from './pages/home';
-import { Discover } from './pages/Discover';
-import { DialektDetail } from './pages/DialektDetail';
-import { Learn } from './pages/learn';
-import { Quiz } from './pages/quiz';
-import { Favorites } from './pages/Favorites';
+// Routen werden lazy geladen → kleinerer initialer Bundle, schnellerer First Paint.
+const Home = lazy(() => import('./pages/home').then((m) => ({ default: m.Home })));
+const Discover = lazy(() => import('./pages/Discover').then((m) => ({ default: m.Discover })));
+const DialektDetail = lazy(() =>
+  import('./pages/DialektDetail').then((m) => ({ default: m.DialektDetail })),
+);
+const Learn = lazy(() => import('./pages/learn').then((m) => ({ default: m.Learn })));
+const Quiz = lazy(() => import('./pages/quiz').then((m) => ({ default: m.Quiz })));
+const Favorites = lazy(() => import('./pages/Favorites').then((m) => ({ default: m.Favorites })));
 
 const PAGE_TRANSITION = {
   initial: { opacity: 0, y: 12 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
 };
+
+function PageFallback() {
+  return (
+    <div className="flex items-center justify-center py-32" role="status" aria-label="Lädt…">
+      <div className="w-8 h-8 rounded-full border-2 border-violet-500/30 border-t-violet-500 animate-spin" />
+    </div>
+  );
+}
 
 export default function App() {
   useTheme();
@@ -49,15 +60,17 @@ export default function App() {
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-5 py-6 sm:py-8 pb-28 md:pb-12">
         <motion.div key={location.pathname} {...PAGE_TRANSITION}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/entdecken" element={<Discover />} />
-            <Route path="/dialekt/:id" element={<DialektDetail />} />
-            <Route path="/lernen" element={<Learn />} />
-            <Route path="/quiz" element={<Quiz />} />
-            <Route path="/favoriten" element={<Favorites />} />
-            <Route path="*" element={<Home />} />
-          </Routes>
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/entdecken" element={<Discover />} />
+              <Route path="/dialekt/:id" element={<DialektDetail />} />
+              <Route path="/lernen" element={<Learn />} />
+              <Route path="/quiz" element={<Quiz />} />
+              <Route path="/favoriten" element={<Favorites />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </Suspense>
         </motion.div>
       </main>
 
