@@ -43,6 +43,26 @@ if (typeof window !== 'undefined' && !('IntersectionObserver' in window)) {
   });
 }
 
+// jsdom implementiert ResizeObserver nicht — cmdk (Command-Palette) u. a.
+// setzen ihn voraus.
+if (typeof window !== 'undefined' && !('ResizeObserver' in window)) {
+  class MockResizeObserver {
+    observe = () => {};
+    unobserve = () => {};
+    disconnect = () => {};
+  }
+  Object.defineProperty(window, 'ResizeObserver', {
+    writable: true,
+    configurable: true,
+    value: MockResizeObserver,
+  });
+}
+
+// jsdom implementiert scrollIntoView nicht — cmdk ruft es auf dem aktiven Item.
+if (typeof Element !== 'undefined' && !Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = () => {};
+}
+
 // jsdom (ab v26) liefert kein funktionsfähiges localStorage mehr — die
 // zustand-`persist`-Middleware ruft storage.setItem() und würde sonst mit
 // "storage.setItem is not a function" werfen. Ein In-Memory-Ersatz macht

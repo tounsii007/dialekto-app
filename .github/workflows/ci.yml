@@ -55,7 +55,7 @@ jobs:
           fi
           node -e "
             const cov = require('./coverage/coverage-summary.json').total;
-            const minimums = { lines: 30, statements: 30, functions: 30, branches: 30 };
+            const minimums = { lines: 70, statements: 70, functions: 68, branches: 58 };
             let fail = false;
             for (const [k, min] of Object.entries(minimums)) {
               const pct = cov[k]?.pct ?? 0;
