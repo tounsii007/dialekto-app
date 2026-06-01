@@ -52,6 +52,11 @@ describe('Quiz-Flow', () => {
         });
       }
       expect(useStore.getState().quizHistory.length).toBeGreaterThan(0);
+      // Ergebnis-Screen: „Nochmal" startet ein neues Quiz (quiz/index onRestart)
+      act(() => {
+        fireEvent.click(screen.getByText('Nochmal'));
+      });
+      expect(screen.queryByText('Spielmodus wählen')).toBeNull();
     } finally {
       vi.useRealTimers();
     }

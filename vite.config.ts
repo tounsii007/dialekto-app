@@ -95,13 +95,23 @@ export default defineConfig({
       // json-summary erzeugt coverage/coverage-summary.json (vom CI-Gate gelesen).
       reporter: ['text', 'html', 'lcov', 'json-summary'],
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/main.tsx', 'src/**/*.d.ts', 'src/**/*.test.{ts,tsx}', 'src/test/**'],
-      // Gate: lässt die Coverage nicht unter das erreichte Niveau zurückfallen.
+      // main.tsx (Mount) + App.tsx (Router-/lazy-Zusammenbau) sind reine
+      // Integrations-Einstiegspunkte — nicht sinnvoll unit-testbar.
+      exclude: [
+        'src/main.tsx',
+        'src/App.tsx',
+        'src/**/*.d.ts',
+        'src/**/*.test.{ts,tsx}',
+        'src/test/**',
+      ],
+      // Gate auf hohem Niveau. Lines/Statements/Functions nahe 100 %; die
+      // Branch-Schwelle berücksichtigt unerreichbaren Defensiv-Code (z. B.
+      // Fallback-Zweige, die nie ausgelöst werden).
       thresholds: {
-        statements: 70,
-        branches: 58,
-        functions: 68,
-        lines: 70,
+        statements: 97,
+        branches: 90,
+        functions: 96,
+        lines: 98,
       },
     },
   },
