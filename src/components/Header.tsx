@@ -1,23 +1,25 @@
 import { motion } from 'framer-motion';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Moon, Sun, SunMoon, Sparkles, Command } from 'lucide-react';
+import { Moon, Sun, SunMoon, Sparkles, Command, Languages } from 'lucide-react';
 import { useStore, type Theme } from '../store/useStore';
+import { useTranslation } from '../i18n/useTranslation';
+import type { TranslationKey } from '../i18n/translations';
 import { toast } from './ui/Toaster';
 import { cn } from '../lib/utils';
 
 interface NavItem {
   to: string;
-  label: string;
+  labelKey: TranslationKey;
   /** If true, only exact match counts as active. */
   end?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Start', end: true },
-  { to: '/entdecken', label: 'Entdecken' },
-  { to: '/lernen', label: 'Lernen' },
-  { to: '/quiz', label: 'Quiz' },
-  { to: '/favoriten', label: 'Favoriten' },
+  { to: '/', labelKey: 'nav.start', end: true },
+  { to: '/entdecken', labelKey: 'nav.discover' },
+  { to: '/lernen', labelKey: 'nav.learn' },
+  { to: '/quiz', labelKey: 'nav.quiz' },
+  { to: '/favoriten', labelKey: 'nav.favorites' },
 ];
 
 const THEME_LABELS: Record<Theme, string> = {
@@ -43,6 +45,7 @@ export function Header({ onOpenSearch }: Props) {
         <div className="ml-auto flex items-center gap-2">
           <DesktopSearchButton onClick={onOpenSearch} />
           <MobileSearchButton onClick={onOpenSearch} />
+          <LangButton />
           <ThemeButton />
         </div>
       </div>
@@ -51,6 +54,7 @@ export function Header({ onOpenSearch }: Props) {
 }
 
 function Logo() {
+  const { t } = useTranslation();
   return (
     <Link to="/" className="flex items-center gap-3 shrink-0 group">
       <motion.div
@@ -63,7 +67,7 @@ function Logo() {
       <div className="hidden sm:flex flex-col leading-none">
         <span className="font-bold tracking-tight text-app text-base">Dialekto</span>
         <span className="text-[10px] font-mono uppercase tracking-[.18em] text-muted mt-0.5">
-          Deutsche Mundarten
+          {t('header.tagline')}
         </span>
       </div>
     </Link>
@@ -72,6 +76,7 @@ function Logo() {
 
 function DesktopNav() {
   const location = useLocation();
+  const { t } = useTranslation();
 
   const isActive = (item: NavItem) =>
     item.end ? location.pathname === item.to : location.pathname.startsWith(item.to);
@@ -97,7 +102,7 @@ function DesktopNav() {
                 transition={NAV_PILL_TRANSITION}
               />
             )}
-            <span className="relative z-10">{item.label}</span>
+            <span className="relative z-10">{t(item.labelKey)}</span>
           </NavLink>
         );
       })}
@@ -106,14 +111,15 @@ function DesktopNav() {
 }
 
 function DesktopSearchButton({ onClick }: { onClick: () => void }) {
+  const { t } = useTranslation();
   return (
     <button
       onClick={onClick}
       className="hidden sm:flex items-center gap-2 pl-3 pr-2 py-1.5 rounded-xl bg-soft border border-app hover:border-strong text-soft hover:text-app transition-all group"
-      aria-label="Command Palette öffnen"
+      aria-label={t('header.openPalette')}
     >
       <Sparkles size={14} className="text-violet-500 group-hover:rotate-12 transition-transform" />
-      <span className="text-xs">Suche…</span>
+      <span className="text-xs">{t('header.search')}</span>
       <span className="flex items-center gap-0.5 ml-2">
         <Kbd>⌘</Kbd>
         <Kbd>K</Kbd>
@@ -123,13 +129,32 @@ function DesktopSearchButton({ onClick }: { onClick: () => void }) {
 }
 
 function MobileSearchButton({ onClick }: { onClick: () => void }) {
+  const { t } = useTranslation();
   return (
     <button
       onClick={onClick}
       className="sm:hidden w-10 h-10 grid place-items-center rounded-xl bg-soft border border-app text-app"
-      aria-label="Suche"
+      aria-label={t('header.openSearch')}
     >
       <Command size={18} />
+    </button>
+  );
+}
+
+function LangButton() {
+  const locale = useStore((s) => s.locale);
+  const toggleLocale = useStore((s) => s.toggleLocale);
+  const { t } = useTranslation();
+
+  return (
+    <button
+      onClick={() => toggleLocale()}
+      className="h-10 px-2.5 grid place-items-center rounded-xl bg-soft border border-app hover:border-strong transition-all hover:-translate-y-0.5 text-app gap-1.5 flex items-center"
+      aria-label={t('header.toggleLang')}
+      title={t('header.toggleLang')}
+    >
+      <Languages size={16} />
+      <span className="text-xs font-semibold uppercase">{locale}</span>
     </button>
   );
 }
@@ -137,6 +162,7 @@ function MobileSearchButton({ onClick }: { onClick: () => void }) {
 function ThemeButton() {
   const theme = useStore((s) => s.theme);
   const cycleTheme = useStore((s) => s.cycleTheme);
+  const { t } = useTranslation();
 
   const handleClick = () => {
     const next = cycleTheme();
@@ -147,8 +173,8 @@ function ThemeButton() {
     <button
       onClick={handleClick}
       className="w-10 h-10 grid place-items-center rounded-xl bg-soft border border-app hover:border-strong transition-all hover:-translate-y-0.5 text-app"
-      aria-label="Theme wechseln"
-      title="Theme wechseln (T)"
+      aria-label={t('header.toggleTheme')}
+      title={t('header.toggleTheme')}
     >
       <ThemeIcon theme={theme} />
     </button>
