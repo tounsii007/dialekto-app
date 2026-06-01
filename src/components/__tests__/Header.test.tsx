@@ -49,7 +49,10 @@ describe('<Header />', () => {
     it('calls onOpenSearch when the desktop search pill is clicked', async () => {
       const user = userEvent.setup();
       const { onOpenSearch } = renderHeader();
-      const btn = screen.getByRole('button', { name: /Command Palette öffnen/i });
+      // Der zugängliche Name ist der sichtbare Text „Suche…" (kein aria-label,
+      // Tastenkürzel-Hint ist aria-hidden). Exakt-Match grenzt ihn vom
+      // mobilen Such-Button („Suche") ab.
+      const btn = screen.getByRole('button', { name: 'Suche…' });
       await user.click(btn);
       expect(onOpenSearch).toHaveBeenCalledTimes(1);
     });
