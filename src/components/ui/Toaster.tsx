@@ -24,6 +24,9 @@ const useToastStore = create<ToastStore>((set) => ({
   dismiss: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 }));
 
+// toast-Helfer bewusst neben der Toaster-Komponente — eine separate Datei
+// wäre Overhead. Fast-Refresh ist hier nicht relevant.
+// eslint-disable-next-line react-refresh/only-export-components
 export function toast(message: string, type?: ToastType) {
   useToastStore.getState().push(message, type);
 }

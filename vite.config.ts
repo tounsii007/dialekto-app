@@ -92,9 +92,17 @@ export default defineConfig({
     css: false,
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'html', 'lcov'],
+      // json-summary erzeugt coverage/coverage-summary.json (vom CI-Gate gelesen).
+      reporter: ['text', 'html', 'lcov', 'json-summary'],
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/main.tsx', 'src/**/*.d.ts', 'src/**/*.test.{ts,tsx}', 'src/test/**'],
+      // Gate: lässt die Coverage nicht unter das erreichte Niveau zurückfallen.
+      thresholds: {
+        statements: 70,
+        branches: 58,
+        functions: 68,
+        lines: 70,
+      },
     },
   },
 });

@@ -1,9 +1,9 @@
 # Dialekto
 
-> **Lerne deutsche Dialekte spielerisch.** Eine schnelle, schöne Web-App mit 12 Dialekten, Quiz, Karteikarten, Streak-System und Achievements — gebaut mit React 18, Vite und Tailwind v4.
+> **Lerne deutsche Dialekte spielerisch.** Eine schnelle, schöne, **offline-fähige PWA** mit 12 Dialekten, Quiz, Karteikarten, Streak-System und Achievements — gebaut mit React 19, Vite 7 und Tailwind v4.
 
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite)](https://vitejs.dev)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite)](https://vitejs.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss)](https://tailwindcss.com)
 
@@ -23,16 +23,19 @@
 - 🌗 **Dark/Light Theme** — automatisch oder manuell
 - 📱 **Mobile-first** — funktioniert nativ auf Touch-Geräten via BottomNav
 - ✨ **Framer-Motion-Animationen** — smooth Page-Transitions
+- 📲 **Offline-PWA** — installierbar und voll funktionsfähig ohne Internet (Service Worker, Workbox-Precaching)
 
 ## Tech-Stack
 
 | Bereich         | Technologie                             |
 | --------------- | --------------------------------------- |
-| UI Framework    | React 18 + React Router DOM 6           |
-| Build Tool      | Vite 5                                  |
+| UI Framework    | React 19 + React Router DOM 7           |
+| Build Tool      | Vite 7                                  |
 | Sprache         | TypeScript 5.6                          |
 | Styling         | Tailwind CSS v4 (beta)                  |
-| Animation       | framer-motion 11                        |
+| Animation       | framer-motion 12                        |
+| PWA             | vite-plugin-pwa (Workbox)               |
+| Tests           | Vitest + Testing Library (~76 %)        |
 | State           | Zustand 5 (mit localStorage-Persistenz) |
 | Icons           | lucide-react                            |
 | Command Palette | cmdk                                    |
@@ -128,8 +131,8 @@ Beispiel-Eintrag:
 
 ## Roadmap
 
+- [x] **Offline-PWA mit Service Worker** ✅
 - [ ] Audio-Aussprache via Web Speech API
-- [ ] Offline-PWA mit Service Worker
 - [ ] Mehrspieler-Quiz (WebSocket)
 - [ ] Export der Lern-Statistiken als CSV
 - [ ] Weitere Dialekte: Mecklenburgisch, Eifeler Platt, Schweizer Sub-Dialekte

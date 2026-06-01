@@ -32,20 +32,6 @@ export function StreakHeatmap() {
   }
 
   const total = activityDays.length;
-  const monthLabels = [
-    'Jan',
-    'Feb',
-    'Mär',
-    'Apr',
-    'Mai',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Okt',
-    'Nov',
-    'Dez',
-  ];
 
   return (
     <div className="rounded-2xl border border-app bg-elev p-5">
