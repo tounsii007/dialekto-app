@@ -161,6 +161,7 @@ function ProgressBar({ value, max }: { value: number; max: number }) {
     <div
       className="mt-3 h-1.5 rounded-full bg-soft overflow-hidden"
       role="progressbar"
+      aria-label="Fortschritt"
       aria-valuenow={value}
       aria-valuemin={0}
       aria-valuemax={max}

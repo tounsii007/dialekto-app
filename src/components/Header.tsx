@@ -112,15 +112,22 @@ function DesktopNav() {
 
 function DesktopSearchButton({ onClick }: { onClick: () => void }) {
   const { t } = useTranslation();
+  // Kein aria-label: Der sichtbare Text („Suche…") ist der zugängliche Name.
+  // Das Tastenkürzel ist nur ein visueller Hinweis → aria-hidden, damit der
+  // Name nicht „Suche ⌘ K" wird (sonst label-content-name-mismatch).
   return (
     <button
       onClick={onClick}
       className="hidden sm:flex items-center gap-2 pl-3 pr-2 py-1.5 rounded-xl bg-soft border border-app hover:border-strong text-soft hover:text-app transition-all group"
-      aria-label={t('header.openPalette')}
+      title={t('header.openPalette')}
     >
-      <Sparkles size={14} className="text-violet-500 group-hover:rotate-12 transition-transform" />
+      <Sparkles
+        size={14}
+        aria-hidden="true"
+        className="text-violet-500 group-hover:rotate-12 transition-transform"
+      />
       <span className="text-xs">{t('header.search')}</span>
-      <span className="flex items-center gap-0.5 ml-2">
+      <span className="flex items-center gap-0.5 ml-2" aria-hidden="true">
         <Kbd>⌘</Kbd>
         <Kbd>K</Kbd>
       </span>

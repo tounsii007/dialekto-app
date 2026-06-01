@@ -80,6 +80,7 @@ function TopBar({ onBack, progressPct, idx, total, score }: TopBarProps) {
       <div
         className="flex-1 h-2 rounded-full bg-soft overflow-hidden min-w-[200px]"
         role="progressbar"
+        aria-label="Quiz-Fortschritt"
         aria-valuenow={idx}
         aria-valuemin={0}
         aria-valuemax={total}

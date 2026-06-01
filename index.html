@@ -17,10 +17,42 @@
     <meta name="apple-mobile-web-app-title" content="Dialekto" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Schriften nicht render-blockierend laden: als Style vorladen und erst
+         nach dem Laden aktivieren. Das CSS-Bundle bringt einen System-Font-Stack
+         als Fallback mit, sodass der erste Paint nicht auf die Web-Fonts wartet.
+         Body/UI (Inter, JetBrains Mono): display=swap → echter Text erscheint,
+         sobald die Schrift da ist (geringe Schriftgröße ⇒ kaum Layout-Shift).
+         Display-Serif (Instrument Serif, bis 5rem): display=optional → wird nur
+         genutzt, wenn sofort verfügbar, sonst Fallback ohne Nachlade-Shift.
+         So bleibt CLS bei 0, ohne die Marke (Inter) beim ersten Paint zu opfern. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
     />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=optional"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=optional"
+      />
+    </noscript>
     <title>Dialekto · Deutsche Dialekte lernen</title>
   </head>
   <body>

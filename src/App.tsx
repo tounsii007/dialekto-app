@@ -10,8 +10,12 @@ import { useTheme } from './hooks/useTheme';
 import { useGlobalShortcuts } from './hooks/useGlobalShortcuts';
 import { useStore } from './store/useStore';
 
-// Routen werden lazy geladen → kleinerer initialer Bundle, schnellerer First Paint.
-const Home = lazy(() => import('./pages/home').then((m) => ({ default: m.Home })));
+// Home ist die Landing-Route und LCP/CLS-kritisch → eager geladen, damit beim
+// ersten Paint sofort der echte Hero steht statt eines Spinners, der dann gegen
+// den vollen Inhalt getauscht wird (großer Layout-Shift / CLS).
+import { Home } from './pages/home';
+
+// Übrige Routen lazy → kleinerer initialer Bundle, schnellerer First Paint.
 const Discover = lazy(() => import('./pages/Discover').then((m) => ({ default: m.Discover })));
 const DialektDetail = lazy(() =>
   import('./pages/DialektDetail').then((m) => ({ default: m.DialektDetail })),
@@ -38,11 +42,19 @@ export default function App() {
   useTheme();
   const registerStreak = useStore((s) => s.registerStreak);
   const [searchOpen, setSearchOpen] = useState(false);
+  // Erst nach dem Mount animieren: beim allerersten Paint soll der Inhalt sofort
+  // sichtbar sein (opacity:1), nicht aus opacity:0 einfaden — das verbessert
+  // FCP/LCP. Die Seiten-Transition läuft weiterhin bei echten Routenwechseln.
+  const [hasMounted, setHasMounted] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     registerStreak();
   }, [registerStreak]);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   const togglePalette = useCallback(() => setSearchOpen((o) => !o), []);
   const openSearch = useCallback(() => setSearchOpen(true), []);
@@ -59,7 +71,12 @@ export default function App() {
       <Header onOpenSearch={openSearch} />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-5 py-6 sm:py-8 pb-28 md:pb-12">
-        <motion.div key={location.pathname} {...PAGE_TRANSITION}>
+        <motion.div
+          key={location.pathname}
+          initial={hasMounted ? PAGE_TRANSITION.initial : false}
+          animate={PAGE_TRANSITION.animate}
+          transition={PAGE_TRANSITION.transition}
+        >
           <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route path="/" element={<Home />} />
@@ -79,7 +96,7 @@ export default function App() {
           <span>
             Dialekto · Mit <span className="text-rose-500">♥</span> für die deutsche Sprachvielfalt
           </span>
-          <span className="font-mono opacity-70 flex items-center gap-1.5">
+          <span className="font-mono flex items-center gap-1.5">
             v2.1
             <span className="w-1 h-1 rounded-full bg-current" />
             React · TypeScript · Tailwind v4 · Framer Motion
