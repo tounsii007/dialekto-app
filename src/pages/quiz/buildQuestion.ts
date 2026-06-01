@@ -15,14 +15,14 @@ export function getPoolForSource(source: string): AusdruckMitDialekt[] {
     dialektName: d.name,
     dialektFlag: d.flag,
     dialektFarbe: d.farbe,
-    dialektGradient: d.gradient
+    dialektGradient: d.gradient,
   }));
 }
 
 export function buildQuestion(
   item: AusdruckMitDialekt,
   pool: AusdruckMitDialekt[],
-  direction: Direction
+  direction: Direction,
 ): Question {
   const wrong = shuffle(pool.filter((p) => p.id !== item.id)).slice(0, WRONG_OPTIONS);
 
@@ -32,7 +32,7 @@ export function buildQuestion(
       sub: `${item.dialektFlag} ${item.dialektName}`,
       correct: item.hochdeutsch,
       options: shuffle([item.hochdeutsch, ...wrong.map((w) => w.hochdeutsch)]),
-      item
+      item,
     };
   }
   if (direction === 'hd->dial') {
@@ -41,7 +41,7 @@ export function buildQuestion(
       sub: 'Hochdeutsch',
       correct: item.ausdruck,
       options: shuffle([item.ausdruck, ...wrong.map((w) => w.ausdruck)]),
-      item
+      item,
     };
   }
   const otherNames = shuffle(DIALEKTE.filter((d) => d.id !== item.dialektId))
@@ -52,6 +52,6 @@ export function buildQuestion(
     sub: '↦ ' + item.hochdeutsch,
     correct: item.dialektName,
     options: shuffle([item.dialektName, ...otherNames]),
-    item
+    item,
   };
 }

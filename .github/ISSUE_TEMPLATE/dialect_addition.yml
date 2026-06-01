@@ -1,7 +1,7 @@
 name: Neuer Dialekt / neue Ausdrücke
 description: Vorschlag für einen neuen Dialekt oder ergänzende Ausdrücke
-title: "[Data] "
-labels: ["data", "good first issue"]
+title: '[Data] '
+labels: ['data', 'good first issue']
 body:
   - type: markdown
     attributes:
@@ -21,9 +21,9 @@ body:
     attributes:
       label: Art des Beitrags
       options:
-        - "Neuer Dialekt (komplett neu)"
-        - "Neue Ausdrücke (zu existierendem Dialekt)"
-        - "Korrektur (existierender Ausdruck falsch)"
+        - 'Neuer Dialekt (komplett neu)'
+        - 'Neue Ausdrücke (zu existierendem Dialekt)'
+        - 'Korrektur (existierender Ausdruck falsch)'
     validations:
       required: true
 

@@ -16,22 +16,22 @@ const MODES: ModeOption[] = [
     desc: 'Was bedeutet der Dialekt-Ausdruck?',
     flag: '🌍',
     gradient: ['#8b5cf6', '#ec4899'],
-    direction: 'dial->hd'
+    direction: 'dial->hd',
   },
   {
     title: 'Hochdeutsch → Dialekt',
     desc: 'Welcher Dialekt-Ausdruck passt zur Bedeutung?',
     flag: '🔄',
     gradient: ['#06d6a0', '#1b9aaa'],
-    direction: 'hd->dial'
+    direction: 'hd->dial',
   },
   {
     title: 'Region erraten',
     desc: 'Aus welcher Region stammt dieser Ausdruck?',
     flag: '🗺️',
     gradient: ['#fb5607', '#ffbe0b'],
-    direction: 'guess-region'
-  }
+    direction: 'guess-region',
+  },
 ];
 
 interface Props {
@@ -42,11 +42,7 @@ interface Props {
 export function QuizSetupScreen({ onStart, accuracy }: Props) {
   return (
     <div>
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-8"
-      >
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
         <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-app mb-2">
           🎯 Quiz
         </h1>
@@ -56,9 +52,7 @@ export function QuizSetupScreen({ onStart, accuracy }: Props) {
         </p>
       </motion.div>
 
-      <h2 className="font-serif text-2xl font-semibold text-app mb-4">
-        Spielmodus wählen
-      </h2>
+      <h2 className="font-serif text-2xl font-semibold text-app mb-4">Spielmodus wählen</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
         {MODES.map((m, i) => (
           <motion.button
@@ -83,9 +77,7 @@ export function QuizSetupScreen({ onStart, accuracy }: Props) {
         ))}
       </div>
 
-      <h2 className="font-serif text-2xl font-semibold text-app mb-4">
-        Oder zu einem Dialekt
-      </h2>
+      <h2 className="font-serif text-2xl font-semibold text-app mb-4">Oder zu einem Dialekt</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {DIALEKTE.map((d, i) => (
           <motion.button

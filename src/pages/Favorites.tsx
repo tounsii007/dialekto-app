@@ -61,11 +61,32 @@ export function Favorites() {
         variants={STAT_GRID_VARIANTS}
         className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"
       >
-        <StatCard icon={<Check size={18} />} value={stats.gelernt} label="Gelernt" color="#10b981" />
-        <StatCard icon={<BookOpen size={18} />} value={stats.inArbeit} label="In Arbeit" color="#f59e0b" />
-        <StatCard icon={<Target size={18} />} value={accuracy} suffix="%" label="Genauigkeit" color="#a78bfa" />
+        <StatCard
+          icon={<Check size={18} />}
+          value={stats.gelernt}
+          label="Gelernt"
+          color="#10b981"
+        />
+        <StatCard
+          icon={<BookOpen size={18} />}
+          value={stats.inArbeit}
+          label="In Arbeit"
+          color="#f59e0b"
+        />
+        <StatCard
+          icon={<Target size={18} />}
+          value={accuracy}
+          suffix="%"
+          label="Genauigkeit"
+          color="#a78bfa"
+        />
         <StatCard icon={<Flame size={18} />} value={streak} label="Tage Streak" color="#fb5607" />
-        <StatCard icon={<Heart size={18} />} value={favoriten.length} label="Favoriten" color="#ec4899" />
+        <StatCard
+          icon={<Heart size={18} />}
+          value={favoriten.length}
+          label="Favoriten"
+          color="#ec4899"
+        />
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">

@@ -8,6 +8,7 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [Unreleased]
 
 ### Hinzugefügt
+
 - Vollständige README mit Doku zu Stack, Architektur und Daten-Erweiterung
 - `CHANGELOG.md` (Keep-a-Changelog-Format)
 - `CONTRIBUTING.md` mit Beitragsrichtlinien
@@ -16,6 +17,7 @@ und das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 ## [1.0.0]
 
 ### Hinzugefügt
+
 - 12 deutsche Dialekte: Bayerisch, Berlinisch, Fränkisch, Hessisch, Kölsch, Pfälzisch,
   Plattdeutsch, Ruhrgebiet, Sächsisch, Schwäbisch, Schwiizerdütsch, Wienerisch
 - 12 Kategorien (Begrüßung, Alltag, Essen, Menschen, Gefühle, Natur, Redensart,

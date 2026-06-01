@@ -29,7 +29,9 @@ export function BentoCard({ to, color, icon, delay, children }: Props) {
           <div className="flex items-start justify-between mb-4">
             <div
               className="w-10 h-10 rounded-xl grid place-items-center text-white shadow-md"
-              style={{ background: `linear-gradient(135deg, ${color}, color-mix(in srgb, ${color} 60%, #000))` }}
+              style={{
+                background: `linear-gradient(135deg, ${color}, color-mix(in srgb, ${color} 60%, #000))`,
+              }}
             >
               {icon}
             </div>

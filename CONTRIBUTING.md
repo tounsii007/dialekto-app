@@ -33,6 +33,7 @@ npm run dev          # Vite Dev Server auf http://localhost:5173
 ```
 
 Beispiele:
+
 - `feat(data): add Eifeler Platt dialect`
 - `fix(quiz): handle empty expression set`
 - `data(bayerisch): add 20 essen expressions`
@@ -41,6 +42,7 @@ Beispiele:
 ## Neuen Dialekt hinzufügen
 
 1. **Datei anlegen**: `src/data/dialekte/<dialekt>.ts`
+
    ```ts
    import type { Dialekt } from '../types';
 
@@ -72,9 +74,10 @@ Beispiele:
    ```
 
 2. **Im `index.ts` registrieren**:
+
    ```ts
    import fraenkisch from './fraenkisch';
-   export const DIALEKTE = [/* … */, fraenkisch];
+   export const DIALEKTE = [, /* … */ fraenkisch];
    ```
 
 3. App neu starten — neuer Dialekt erscheint automatisch in allen Views.

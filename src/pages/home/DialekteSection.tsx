@@ -19,12 +19,15 @@ export function DialekteSection() {
           to="/entdecken"
           className="text-sm text-app font-semibold inline-flex items-center gap-1 group hover:text-violet-500 transition-colors"
         >
-          Alle ansehen <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+          Alle ansehen{' '}
+          <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-        {DIALEKTE.map((d, i) => <DialektCard key={d.id} dialekt={d} index={i} />)}
+        {DIALEKTE.map((d, i) => (
+          <DialektCard key={d.id} dialekt={d} index={i} />
+        ))}
       </div>
     </section>
   );

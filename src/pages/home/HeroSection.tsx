@@ -17,10 +17,26 @@ interface PreviewCard {
 }
 
 const PREVIEW_CARDS: PreviewCard[] = [
-  { name: 'Hessisch',   color: '#e63946', expr: 'Ei guude!', meaning: 'Hallo!',          x: 60,  y: 0,   r: 4 },
-  { name: 'Berlinisch', color: '#f4a261', expr: 'Icke',      meaning: 'Ich',             x: -40, y: 120, r: -3 },
-  { name: 'Bayerisch',  color: '#0077b6', expr: 'Servus',    meaning: 'Hallo / Tschüss', x: 80,  y: 240, r: 2.5 },
-  { name: 'Kölsch',     color: '#ef476f', expr: 'Alaaf!',    meaning: 'Karnevalsruf',    x: -10, y: 360, r: -2 },
+  { name: 'Hessisch', color: '#e63946', expr: 'Ei guude!', meaning: 'Hallo!', x: 60, y: 0, r: 4 },
+  { name: 'Berlinisch', color: '#f4a261', expr: 'Icke', meaning: 'Ich', x: -40, y: 120, r: -3 },
+  {
+    name: 'Bayerisch',
+    color: '#0077b6',
+    expr: 'Servus',
+    meaning: 'Hallo / Tschüss',
+    x: 80,
+    y: 240,
+    r: 2.5,
+  },
+  {
+    name: 'Kölsch',
+    color: '#ef476f',
+    expr: 'Alaaf!',
+    meaning: 'Karnevalsruf',
+    x: -10,
+    y: 360,
+    r: -2,
+  },
 ];
 
 const FADE_UP_INITIAL = { opacity: 0, y: 10 };

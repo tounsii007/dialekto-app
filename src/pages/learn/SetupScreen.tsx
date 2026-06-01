@@ -8,7 +8,7 @@ const ALL_OPTION = {
   desc: 'Lerne quer durch alle Regionen Deutschlands.',
   flag: '🌍',
   gradient: ['#8b5cf6', '#ec4899'] as [string, string],
-  source: 'all'
+  source: 'all',
 };
 
 interface Props {
@@ -18,11 +18,7 @@ interface Props {
 export function SetupScreen({ onStart }: Props) {
   return (
     <div>
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-8"
-      >
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
         <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-app mb-2">
           🃏 Karteikarten
         </h1>

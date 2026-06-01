@@ -9,6 +9,9 @@ dist-ssr
 build
 *.local
 
+# Test coverage
+coverage
+
 # Editor & OS
 .vscode/*
 !.vscode/extensions.json

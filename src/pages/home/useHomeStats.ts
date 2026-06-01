@@ -18,12 +18,10 @@ export function useHomeStats(): HomeStats {
   const favoritenCount = useStore((s) => s.favoriten.length);
   const quizCount = useStore((s) => s.quizHistory.length);
   const quizAccuracy = useStore((s) =>
-    s.lernStats.total === 0
-      ? 0
-      : Math.round((s.lernStats.korrekt / s.lernStats.total) * 100)
+    s.lernStats.total === 0 ? 0 : Math.round((s.lernStats.korrekt / s.lernStats.total) * 100),
   );
   const distinctDialekte = useStore(
-    useShallow((s) => new Set(Object.keys(s.gelernt).map((k) => k.split('.')[0])).size)
+    useShallow((s) => new Set(Object.keys(s.gelernt).map((k) => k.split('.')[0])).size),
   );
 
   const achievements = getAchievementState({
@@ -32,7 +30,7 @@ export function useHomeStats(): HomeStats {
     streak,
     quizAccuracy,
     quizCount,
-    distinctDialekte
+    distinctDialekte,
   });
   const unlockedAchievements = achievements.filter((a) => a.unlocked).length;
 
@@ -43,6 +41,6 @@ export function useHomeStats(): HomeStats {
     quizCount,
     quizAccuracy,
     unlockedAchievements,
-    totalAchievements: achievements.length
+    totalAchievements: achievements.length,
   };
 }

@@ -32,10 +32,7 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
 
       // React-Refresh wants components to be top-level exports
-      'react-refresh/only-export-components': [
-        'warn',
-        { allowConstantExport: true },
-      ],
+      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
 
       // TS noise we deliberately tolerate
       '@typescript-eslint/no-unused-vars': [
@@ -47,7 +44,7 @@ export default tseslint.config(
       // Style
       'prefer-const': 'error',
       'no-var': 'error',
-      'eqeqeq': ['error', 'smart'],
+      eqeqeq: ['error', 'smart'],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
     },
   },

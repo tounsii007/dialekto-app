@@ -20,7 +20,13 @@ export function QuizQuestionScreen({ quiz, onAnswer, onBack }: Props) {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <TopBar onBack={onBack} progressPct={progressPct} idx={quiz.idx} total={total} score={quiz.score} />
+      <TopBar
+        onBack={onBack}
+        progressPct={progressPct}
+        idx={quiz.idx}
+        total={total}
+        score={quiz.score}
+      />
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -30,7 +36,11 @@ export function QuizQuestionScreen({ quiz, onAnswer, onBack }: Props) {
           exit={{ opacity: 0, y: -16 }}
           transition={QUESTION_TRANSITION}
         >
-          <QuestionCard prompt={question.prompt} sub={question.sub} ausdruck={question.item.ausdruck} />
+          <QuestionCard
+            prompt={question.prompt}
+            sub={question.sub}
+            ausdruck={question.item.ausdruck}
+          />
 
           <div className="grid gap-3">
             {question.options.map((opt, i) => (
@@ -67,7 +77,13 @@ function TopBar({ onBack, progressPct, idx, total, score }: TopBarProps) {
       >
         <ArrowLeft size={14} /> Abbrechen
       </button>
-      <div className="flex-1 h-2 rounded-full bg-soft overflow-hidden min-w-[200px]" role="progressbar" aria-valuenow={idx} aria-valuemin={0} aria-valuemax={total}>
+      <div
+        className="flex-1 h-2 rounded-full bg-soft overflow-hidden min-w-[200px]"
+        role="progressbar"
+        aria-valuenow={idx}
+        aria-valuemin={0}
+        aria-valuemax={total}
+      >
         <motion.div
           className="h-full rounded-full bg-gradient-to-r from-violet-500 to-emerald-400"
           initial={{ width: 0 }}

@@ -3,9 +3,7 @@ export function cn(...args: Array<string | false | null | undefined>) {
 }
 
 export function normalize(s: string) {
-  return String(s).toLowerCase()
-    .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/ß/g, 'ss');
+  return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
 }
 
 export function shuffle<T>(arr: T[], rng: () => number = Math.random): T[] {

@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Security Vulnerability
     url: https://github.com/tounsii007/dialekto-app/security/advisories/new
-    about: "Sicherheitslücke? Bitte privat melden — nicht als öffentliches Issue."
+    about: 'Sicherheitslücke? Bitte privat melden — nicht als öffentliches Issue.'

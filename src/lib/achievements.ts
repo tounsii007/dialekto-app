@@ -1,5 +1,16 @@
 import type { LucideIcon } from 'lucide-react';
-import { Award, BookOpen, Brain, Compass, Flame, Heart, Sparkles, Star, Target, Trophy } from 'lucide-react';
+import {
+  Award,
+  BookOpen,
+  Brain,
+  Compass,
+  Flame,
+  Heart,
+  Sparkles,
+  Star,
+  Target,
+  Trophy,
+} from 'lucide-react';
 
 export interface Achievement {
   id: string;

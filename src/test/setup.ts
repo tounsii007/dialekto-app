@@ -42,3 +42,32 @@ if (typeof window !== 'undefined' && !('IntersectionObserver' in window)) {
     value: MockIntersectionObserver,
   });
 }
+
+// jsdom (ab v26) liefert kein funktionsfähiges localStorage mehr — die
+// zustand-`persist`-Middleware ruft storage.setItem() und würde sonst mit
+// "storage.setItem is not a function" werfen. Ein In-Memory-Ersatz macht
+// persistente Stores deterministisch testbar.
+if (typeof window !== 'undefined') {
+  const memory = new Map<string, string>();
+  const localStorageMock = {
+    getItem: (key: string) => (memory.has(key) ? memory.get(key)! : null),
+    setItem: (key: string, value: string) => {
+      memory.set(key, String(value));
+    },
+    removeItem: (key: string) => {
+      memory.delete(key);
+    },
+    clear: () => {
+      memory.clear();
+    },
+    key: (index: number) => Array.from(memory.keys())[index] ?? null,
+    get length() {
+      return memory.size;
+    },
+  };
+  Object.defineProperty(window, 'localStorage', {
+    writable: true,
+    configurable: true,
+    value: localStorageMock as unknown as Storage,
+  });
+}

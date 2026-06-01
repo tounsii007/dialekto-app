@@ -23,7 +23,7 @@ export function AnimatedCounter({ value, duration = 1.4, suffix = '', className 
     motionValue.set(0);
     const controls = animate(motionValue, value, {
       duration,
-      ease: [0.22, 1, 0.36, 1]
+      ease: [0.22, 1, 0.36, 1],
     });
     return controls.stop;
   }, [inView, value, duration, motionValue]);
@@ -45,7 +45,8 @@ export function AnimatedCounter({ value, duration = 1.4, suffix = '', className 
 
   return (
     <span ref={ref} className={className}>
-      {display}{suffix}
+      {display}
+      {suffix}
     </span>
   );
 }

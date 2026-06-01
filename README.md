@@ -26,18 +26,18 @@
 
 ## Tech-Stack
 
-| Bereich | Technologie |
-|---|---|
-| UI Framework | React 18 + React Router DOM 6 |
-| Build Tool | Vite 5 |
-| Sprache | TypeScript 5.6 |
-| Styling | Tailwind CSS v4 (beta) |
-| Animation | framer-motion 11 |
-| State | Zustand 5 (mit localStorage-Persistenz) |
-| Icons | lucide-react |
-| Command Palette | cmdk |
-| Confetti | canvas-confetti |
-| Fonts | Inter, Instrument Serif, JetBrains Mono |
+| Bereich         | Technologie                             |
+| --------------- | --------------------------------------- |
+| UI Framework    | React 18 + React Router DOM 6           |
+| Build Tool      | Vite 5                                  |
+| Sprache         | TypeScript 5.6                          |
+| Styling         | Tailwind CSS v4 (beta)                  |
+| Animation       | framer-motion 11                        |
+| State           | Zustand 5 (mit localStorage-Persistenz) |
+| Icons           | lucide-react                            |
+| Command Palette | cmdk                                    |
+| Confetti        | canvas-confetti                         |
+| Fonts           | Inter, Instrument Serif, JetBrains Mono |
 
 ## Projektstruktur
 
@@ -71,6 +71,7 @@ src/
 ## Setup
 
 ### Voraussetzungen
+
 - Node.js 20+
 - npm oder pnpm
 
@@ -92,11 +93,11 @@ npm run preview      # Lokales Preview des Builds
 
 ## Tastatur-Shortcuts
 
-| Shortcut | Aktion |
-|---|---|
-| <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>K</kbd> | Command Palette öffnen |
-| <kbd>/</kbd> | Suche/Discover fokussieren |
-| <kbd>Esc</kbd> | Palette/Modal schließen |
+| Shortcut                                    | Aktion                     |
+| ------------------------------------------- | -------------------------- |
+| <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>K</kbd> | Command Palette öffnen     |
+| <kbd>/</kbd>                                | Suche/Discover fokussieren |
+| <kbd>Esc</kbd>                              | Palette/Modal schließen    |
 
 ## Daten erweitern
 
@@ -107,6 +108,7 @@ Einen neuen Dialekt hinzufügen:
 3. Im `index.ts` registrieren
 
 Beispiel-Eintrag:
+
 ```ts
 {
   id: 'bay-1',
