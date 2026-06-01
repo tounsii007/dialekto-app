@@ -24,6 +24,8 @@
 - 📱 **Mobile-first** — funktioniert nativ auf Touch-Geräten via BottomNav
 - ✨ **Framer-Motion-Animationen** — smooth Page-Transitions
 - 📲 **Offline-PWA** — installierbar und voll funktionsfähig ohne Internet (Service Worker, Workbox-Precaching)
+- 🔊 **Audio-Aussprache** — Ausdrücke vorlesen lassen (Web Speech API)
+- 🌐 **Zweisprachig (DE/EN)** — Oberfläche per Klick umschaltbar
 
 ## Tech-Stack
 
@@ -132,7 +134,8 @@ Beispiel-Eintrag:
 ## Roadmap
 
 - [x] **Offline-PWA mit Service Worker** ✅
-- [ ] Audio-Aussprache via Web Speech API
+- [x] **Audio-Aussprache via Web Speech API** ✅
+- [x] **Zweisprachige Oberfläche (DE/EN)** ✅
 - [ ] Mehrspieler-Quiz (WebSocket)
 - [ ] Export der Lern-Statistiken als CSV
 - [ ] Weitere Dialekte: Mecklenburgisch, Eifeler Platt, Schweizer Sub-Dialekte

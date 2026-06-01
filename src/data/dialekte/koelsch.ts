@@ -325,7 +325,8 @@ const koelsch: Dialekt = {
       id: 'k-036',
       ausdruck: 'Strüßjer',
       hochdeutsch: 'Sträußchen',
-      bedeutung: 'Kleine Blumensträuße — im Karneval von den Wagen geworfenes „Kamelle un Strüßjer".',
+      bedeutung:
+        'Kleine Blumensträuße — im Karneval von den Wagen geworfenes „Kamelle un Strüßjer".',
       kategorie: 'natur',
       schwierigkeit: 2,
     },

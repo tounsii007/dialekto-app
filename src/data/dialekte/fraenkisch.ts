@@ -238,7 +238,8 @@ const fraenkisch: Dialekt = {
       id: 'fr-026',
       ausdruck: 'Kerwa',
       hochdeutsch: 'Kirchweihfest',
-      bedeutung: 'Das fränkische Kirchweihfest — Höhepunkt im Dorfjahr mit Bier, Tanz und Bratwurst.',
+      bedeutung:
+        'Das fränkische Kirchweihfest — Höhepunkt im Dorfjahr mit Bier, Tanz und Bratwurst.',
       kategorie: 'feiern',
       schwierigkeit: 2,
     },
