@@ -2,21 +2,24 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Home, Compass, BookOpen, Target, Heart } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { useTranslation } from '../i18n/useTranslation';
+import type { TranslationKey } from '../i18n/translations';
 
-const items = [
-  { to: '/', label: 'Start', Icon: Home, end: true },
-  { to: '/entdecken', label: 'Entdecken', Icon: Compass },
-  { to: '/lernen', label: 'Lernen', Icon: BookOpen },
-  { to: '/quiz', label: 'Quiz', Icon: Target },
-  { to: '/favoriten', label: 'Favoriten', Icon: Heart },
+const items: { to: string; labelKey: TranslationKey; Icon: typeof Home; end?: boolean }[] = [
+  { to: '/', labelKey: 'nav.start', Icon: Home, end: true },
+  { to: '/entdecken', labelKey: 'nav.discover', Icon: Compass },
+  { to: '/lernen', labelKey: 'nav.learn', Icon: BookOpen },
+  { to: '/quiz', labelKey: 'nav.quiz', Icon: Target },
+  { to: '/favoriten', labelKey: 'nav.favorites', Icon: Heart },
 ];
 
 export function BottomNav() {
   const location = useLocation();
+  const { t } = useTranslation();
   return (
     <nav className="md:hidden fixed bottom-3 left-3 right-3 z-40 glass-strong border border-strong rounded-2xl shadow-2xl p-1.5">
       <div className="flex items-center justify-between gap-1">
-        {items.map(({ to, label, Icon, end }) => {
+        {items.map(({ to, labelKey, Icon, end }) => {
           const active = end ? location.pathname === to : location.pathname.startsWith(to);
           return (
             <NavLink
@@ -36,7 +39,7 @@ export function BottomNav() {
                 />
               )}
               <Icon size={18} className="relative z-10" strokeWidth={2.2} />
-              <span className="relative z-10 text-[10px] font-semibold">{label}</span>
+              <span className="relative z-10 text-[10px] font-semibold">{t(labelKey)}</span>
             </NavLink>
           );
         })}

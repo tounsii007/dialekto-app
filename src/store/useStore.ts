@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import { useShallow } from 'zustand/react/shallow';
 
 export type Theme = 'light' | 'dark' | 'auto';
+export type Locale = 'de' | 'en';
 export type Lernstand = 0 | 1 | 2 | 3;
 
 const MASTERED_STAND: Lernstand = 3;
@@ -20,6 +21,7 @@ interface QuizResult {
 
 interface State {
   theme: Theme;
+  locale: Locale;
   /** Stored as `${dialektId}.${ausdruckId}` */
   favoriten: string[];
   gelernt: Record<string, { stand: Lernstand; last: number }>;
@@ -31,6 +33,8 @@ interface State {
 
   setTheme: (t: Theme) => void;
   cycleTheme: () => Theme;
+  setLocale: (l: Locale) => void;
+  toggleLocale: () => Locale;
   toggleFavorit: (dialektId: string, ausdruckId: string) => boolean;
   isFavorit: (dialektId: string, ausdruckId: string) => boolean;
   setLernstand: (dialektId: string, ausdruckId: string, stand: Lernstand) => void;
@@ -66,6 +70,7 @@ export const useStore = create<State>()(
   persist(
     (set, get) => ({
       theme: 'auto',
+      locale: 'de',
       favoriten: [],
       gelernt: {},
       streak: { count: 0, lastDay: null },
@@ -78,6 +83,14 @@ export const useStore = create<State>()(
       cycleTheme: () => {
         const next = nextTheme(get().theme);
         set({ theme: next });
+        return next;
+      },
+
+      setLocale: (l) => set({ locale: l }),
+
+      toggleLocale: () => {
+        const next = get().locale === 'de' ? 'en' : 'de';
+        set({ locale: next });
         return next;
       },
 

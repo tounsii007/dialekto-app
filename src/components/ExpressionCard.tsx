@@ -4,6 +4,7 @@ import type { Dialekt, Ausdruck } from '../data/types';
 import { KATEGORIEN } from '../data/kategorien';
 import { useStore } from '../store/useStore';
 import { speak, cn } from '../lib/utils';
+import { useTranslation } from '../i18n/useTranslation';
 import { toast } from './ui/Toaster';
 import { Badge } from './ui/Badge';
 import { SpotlightCard } from './ui/SpotlightCard';
@@ -162,17 +163,18 @@ function ExpressionActions({
   onToggleFavorit,
   onToggleLearned,
 }: ExpressionActionsProps) {
+  const { t } = useTranslation();
   return (
     <div className="flex gap-1">
-      <ActionButton label="Anhören" onClick={onSpeak} icon={<Volume2 size={16} />} />
+      <ActionButton label={t('action.listen')} onClick={onSpeak} icon={<Volume2 size={16} />} />
       <ActionButton
-        label={isFavorit ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
+        label={isFavorit ? t('action.removeFavorite') : t('action.addFavorite')}
         onClick={onToggleFavorit}
         active={isFavorit}
         icon={<Heart size={16} className={isFavorit ? 'fill-rose-500 stroke-rose-500' : ''} />}
       />
       <ActionButton
-        label={isLearned ? 'Als nicht gelernt markieren' : 'Als gelernt markieren'}
+        label={isLearned ? t('action.unmarkLearned') : t('action.markLearned')}
         onClick={onToggleLearned}
         active={isLearned}
         icon={<Check size={16} className={isLearned ? 'stroke-emerald-500' : ''} />}

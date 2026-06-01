@@ -4,9 +4,11 @@ import { Search } from 'lucide-react';
 import { DIALEKTE } from '../data/dialekte';
 import { DialektCard } from '../components/DialektCard';
 import { normalize } from '../lib/utils';
+import { useTranslation } from '../i18n/useTranslation';
 
 export function Discover() {
   const [query, setQuery] = useState('');
+  const { t } = useTranslation();
 
   const n = normalize(query);
   const items = DIALEKTE.filter(
@@ -16,17 +18,16 @@ export function Discover() {
       normalize(d.region).includes(n) ||
       normalize(d.bundesland).includes(n),
   );
+  const totalExpr = DIALEKTE.reduce((s, d) => s + d.ausdruecke.length, 0);
 
   return (
     <div>
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
         <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-app mb-2">
-          Dialekte entdecken
+          {t('discover.title')}
         </h1>
         <p className="text-muted">
-          {DIALEKTE.length} Regionen mit zusammen{' '}
-          {DIALEKTE.reduce((s, d) => s + d.ausdruecke.length, 0)} Ausdrücken. Filtere nach Region
-          oder Bundesland.
+          {t('discover.subtitle', { regions: DIALEKTE.length, count: totalExpr })}
         </p>
       </motion.div>
 
@@ -38,7 +39,7 @@ export function Discover() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Suche nach Dialekt, Region, Bundesland…"
+          placeholder={t('discover.search')}
           className="w-full pl-12 pr-4 py-3 rounded-2xl bg-elev border border-app focus:border-violet-500 focus:outline-none focus:ring-4 focus:ring-violet-500/20 transition-all text-app placeholder:text-muted"
         />
       </div>
@@ -46,7 +47,7 @@ export function Discover() {
       {items.length === 0 ? (
         <div className="text-center py-20">
           <div className="text-5xl mb-4">🤷</div>
-          <p className="text-muted">Keine Dialekte für „{query}" gefunden.</p>
+          <p className="text-muted">{t('discover.noResults', { query })}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
