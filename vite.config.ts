@@ -10,6 +10,8 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      // SW-Registrierung als defer-Script → blockiert den ersten Paint nicht.
+      injectRegister: 'script-defer',
       includeAssets: ['pwa-icon.svg'],
       manifest: {
         name: 'Dialekto · Deutsche Dialekte lernen',
@@ -72,11 +74,21 @@ export default defineConfig({
           if (id.includes('node_modules')) {
             // canvas-confetti wird dynamisch importiert → eigener Lazy-Chunk.
             if (id.includes('canvas-confetti')) return undefined;
+            // Diese drei hängen nur einseitig von React ab (React importiert sie
+            // nie zurück) → eigener Chunk ohne Zyklusgefahr.
             if (id.includes('framer-motion')) return 'framer-motion';
             if (id.includes('lucide-react')) return 'icons';
             if (id.includes('cmdk')) return 'cmdk';
-            if (id.includes('react')) return 'react-vendor';
-            return 'vendor';
+            // React-Kern + react-dom, react-router, zustand und ihre internen
+            // Geschwister (scheduler, use-sync-external-store) MÜSSEN zusammen
+            // in EINEN Chunk. Trennt man React von z. B. scheduler oder
+            // use-sync-external-store (die kein "react" im Pfad tragen und sonst
+            // im vendor-Chunk landen), entsteht eine zirkuläre Chunk-
+            // Abhängigkeit: react-vendor → scheduler (vendor) und vendor →
+            // react. Im Prod-Build wird vendor dann vor React ausgewertet und
+            // wirft top-level "Cannot read properties of undefined (reading
+            // 'useLayoutEffect')" → React mountet nicht → leeres #root (NO_FCP).
+            return 'react-vendor';
           }
           // Dialekt-Datensätze (kaum veränderlich) in einen cachebaren Chunk.
           if (id.includes('/src/data/')) return 'dialekt-data';

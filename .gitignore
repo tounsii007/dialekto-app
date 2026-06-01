@@ -12,6 +12,9 @@ build
 # Test coverage
 coverage
 
+# Lighthouse CI local run artifacts
+.lighthouseci
+
 # Editor & OS
 .vscode/*
 !.vscode/extensions.json

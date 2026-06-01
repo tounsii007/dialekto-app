@@ -38,6 +38,7 @@ export function DailyExpressionCard({ daily }: { daily: AusdruckMitDialekt }) {
           <div className="flex gap-2">
             <span
               role="button"
+              aria-label={`„${daily.ausdruck}" anhören`}
               onClick={(e) => {
                 e.stopPropagation();
                 speak(daily.ausdruck);
@@ -46,7 +47,10 @@ export function DailyExpressionCard({ daily }: { daily: AusdruckMitDialekt }) {
             >
               <Volume2 size={18} />
             </span>
-            <span className="w-10 h-10 grid place-items-center rounded-xl bg-white/20">
+            <span
+              aria-hidden="true"
+              className="w-10 h-10 grid place-items-center rounded-xl bg-white/20"
+            >
               <ArrowUpRight size={18} />
             </span>
           </div>
