@@ -29,7 +29,14 @@ export default tseslint.config(
       'react-refresh': reactRefresh,
     },
     rules: {
-      ...reactHooks.configs.recommended.rules,
+      // Classic React Hooks rules (the set enforced by react-hooks v5's
+      // `recommended` preset). react-hooks v7's `recommended` additionally
+      // turns on the React-Compiler rule family (set-state-in-effect,
+      // immutability, purity, …) as errors. Adopting those is a deliberate
+      // code-quality change, not part of this tooling bump — keep the
+      // previously-enforced behaviour to avoid regressing CI.
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
 
       // React-Refresh wants components to be top-level exports
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
